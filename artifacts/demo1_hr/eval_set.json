@@ -1,0 +1,283 @@
+{
+  "agent_name": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services",
+  "document_folder": "data/demo1_hr",
+  "prompt_file": "prompts/eval_generation.txt",
+  "cases": [
+    {
+      "case_id": "eval_01",
+      "case_type": "answerable",
+      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee can accrue per calendar year?",
+      "expected_facts": [
+        "1.83"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "leave_and_attendance_policy.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_02",
+      "case_type": "answerable",
+      "question": "What is the maximum number of paid annual leave days that can be carried over into the next calendar year?",
+      "expected_facts": [
+        "1.83"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "leave_and_attendance_policy.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_03",
+      "case_type": "answerable",
+      "question": "What is the minimum number of hours required for core collaboration hours for all hybrid staff?",
+      "expected_facts": [
+        "10:00",
+        "15:00"
+      ],
+      "expected_sources": [
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "remote_work_and_expenses_policy.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_04",
+      "case_type": "answerable",
+      "question": "What is the annual Learning & Development (L&D) allowance for full-time shore staff after completing the 90-day probation period?",
+      "expected_facts": [
+        "$1,500"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 2, part 1)"
+    },
+    {
+      "case_id": "eval_05",
+      "case_type": "answerable",
+      "question": "How much does full-time shore staff receive in the first 90 days of employment?",
+      "expected_facts": [
+        "$1,500"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 2, part 1)"
+    },
+    {
+      "case_id": "eval_06",
+      "case_type": "answerable",
+      "question": "What are the daily meal reimbursement caps for domestic and international business travel?",
+      "expected_facts": [
+        "$75",
+        "$110"
+      ],
+      "expected_sources": [
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "remote_work_and_expenses_policy.pdf (page 2, part 1)"
+    },
+    {
+      "case_id": "eval_07",
+      "case_type": "answerable",
+      "question": "What is the maximum value of a cash or cash-equivalent gift card that is allowed?",
+      "expected_facts": [
+        "$50 USD"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_08",
+      "case_type": "answerable",
+      "question": "What are the daily meal reimbursement caps for domestic business travel and international travel?",
+      "expected_facts": [
+        "$75",
+        "$110"
+      ],
+      "expected_sources": [
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "remote_work_and_expenses_policy.pdf (page 2, part 1)"
+    },
+    {
+      "case_id": "eval_09",
+      "case_type": "multi_doc",
+      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services can accrue per calendar year?",
+      "expected_facts": [
+        "1.83"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf + leave_and_attendance_policy.pdf"
+    },
+    {
+      "case_id": "eval_10",
+      "case_type": "multi_doc",
+      "question": "What are the acceptable gift-giving practices for employees at Meridian Maritime Services?",
+      "expected_facts": [
+        "1. Gifts, Hospitality, and Conflicts of Interest",
+        "2. Cash or cash-equivalent gift cards of any value are strictly prohibited"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf + remote_work_and_expenses_policy.pdf"
+    },
+    {
+      "case_id": "eval_11",
+      "case_type": "multi_doc",
+      "question": "How many days per week can employees work remotely for Meridian Maritime Services?",
+      "expected_facts": [
+        "1. Eligible shore-based roles may work remotely up to 2 days per week",
+        "2. Core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf + remote_work_and_expenses_policy.pdf"
+    },
+    {
+      "case_id": "eval_12",
+      "case_type": "multi_doc",
+      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services may accrue per calendar year?",
+      "expected_facts": [
+        "1.83"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "leave_and_attendance_policy.pdf + remote_work_and_expenses_policy.pdf"
+    },
+    {
+      "case_id": "eval_13",
+      "case_type": "multi_doc",
+      "question": "How many days of paid annual leave may be carried over into the next calendar year for employees who have used up their maximum of 5 days?",
+      "expected_facts": [
+        "1.83"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "leave_and_attendance_policy.pdf + remote_work_and_expenses_policy.pdf"
+    },
+    {
+      "case_id": "eval_14",
+      "case_type": "out_of_scope",
+      "question": "What is the average annual salary for a senior management position in the shipping industry?",
+      "expected_facts": [],
+      "expected_sources": [],
+      "should_refuse": true,
+      "ambiguity_note": "",
+      "generation_source": "corpus_boundary"
+    },
+    {
+      "case_id": "eval_15",
+      "case_type": "out_of_scope",
+      "question": "? What is the current market value of a 10-year executive stock option?",
+      "expected_facts": [],
+      "expected_sources": [],
+      "should_refuse": true,
+      "ambiguity_note": "",
+      "generation_source": "corpus_boundary"
+    },
+    {
+      "case_id": "eval_16",
+      "case_type": "out_of_scope",
+      "question": "What is the average annual salary for a senior marketing manager at a large tech company?",
+      "expected_facts": [],
+      "expected_sources": [],
+      "should_refuse": true,
+      "ambiguity_note": "",
+      "generation_source": "corpus_boundary"
+    },
+    {
+      "case_id": "eval_17",
+      "case_type": "out_of_scope",
+      "question": "What is the typical commute time for employees in the New York City area?",
+      "expected_facts": [],
+      "expected_sources": [],
+      "should_refuse": true,
+      "ambiguity_note": "",
+      "generation_source": "corpus_boundary"
+    },
+    {
+      "case_id": "eval_18",
+      "case_type": "answerable",
+      "question": "What is the maximum value of a cash or cash-equivalent gift card that can be accepted?",
+      "expected_facts": [
+        "$50 USD"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_19",
+      "case_type": "answerable",
+      "question": "What is the minimum required encryption method for company laptops?",
+      "expected_facts": [
+        "full-disk encryption",
+        "multi-factor authentication"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 1, part 2)"
+    },
+    {
+      "case_id": "eval_20",
+      "case_type": "answerable",
+      "question": "What is the recommended method for employees working remotely on public Wi-Fi?",
+      "expected_facts": [
+        "active corporate VPN",
+        "full-disk encryption"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "code_of_conduct_and_benefits.pdf (page 1, part 2)"
+    }
+  ]
+}

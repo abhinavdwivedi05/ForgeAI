@@ -1,0 +1,124 @@
+{
+  "overall_status": "supported",
+  "can_proceed": true,
+  "supported_count": 7,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "items": [
+    {
+      "topic_or_claim": "annual leave",
+      "status": "supported",
+      "evidence_score": 0.5056,
+      "supporting_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[leave_and_attendance_policy.pdf, page 1, part 1] Meridian Maritime Services - Shore Staff Leave & Attendance Policy\nDocument: leave_and_attendance_policy.pdf | Page 1\n1. Annual Leave Entitlement and Accrual\nFull-time shore-based employees accrue 22 paid annual leave da",
+        "[remote_work_and_expenses_policy.pdf, page 2, part 2] f trip completion; late claims beyond 30 days require Finance Director sign-off. Meal expenses cannot be claimed on personal annual leave days.",
+        "[leave_and_attendance_policy.pdf, page 2, part 2] ust be scheduled at least 30 days before the expected birth or adoption date. 4. Public Holidays and Bereavement Leave\nMeridian Maritime Services observes 11 paid company public holidays annually per regional office cale"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the requested topic: annual leave."
+    },
+    {
+      "topic_or_claim": "sick leave",
+      "status": "supported",
+      "evidence_score": 0.5041,
+      "supporting_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[leave_and_attendance_policy.pdf, page 1, part 2] n the HR\nPortal at least 5 working days in advance for line-manager approval. 2. Sick Leave and Medical Certificates\nShore staff receive 12 paid sick leave days per calendar year. Employees must notify their manager befo",
+        "[leave_and_attendance_policy.pdf, page 1, part 1] Meridian Maritime Services - Shore Staff Leave & Attendance Policy\nDocument: leave_and_attendance_policy.pdf | Page 1\n1. Annual Leave Entitlement and Accrual\nFull-time shore-based employees accrue 22 paid annual leave da",
+        "[remote_work_and_expenses_policy.pdf, page 2, part 2] f trip completion; late claims beyond 30 days require Finance Director sign-off. Meal expenses cannot be claimed on personal annual leave days."
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic of sick leave entitlement and accrual for shore staff."
+    },
+    {
+      "topic_or_claim": "parental leave",
+      "status": "supported",
+      "evidence_score": 0.5619,
+      "supporting_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[leave_and_attendance_policy.pdf, page 2, part 1] Meridian Maritime Services - Shore Staff Leave & Attendance Policy\nDocument: leave_and_attendance_policy.pdf | Page 2\n3. Parental Leave and Probation Eligibility\nAfter completing the mandatory 90-day initial probation pe",
+        "[leave_and_attendance_policy.pdf, page 2, part 2] ust be scheduled at least 30 days before the expected birth or adoption date. 4. Public Holidays and Bereavement Leave\nMeridian Maritime Services observes 11 paid company public holidays annually per regional office cale",
+        "[leave_and_attendance_policy.pdf, page 1, part 1] Meridian Maritime Services - Shore Staff Leave & Attendance Policy\nDocument: leave_and_attendance_policy.pdf | Page 1\n1. Annual Leave Entitlement and Accrual\nFull-time shore-based employees accrue 22 paid annual leave da"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic of parental leave."
+    },
+    {
+      "topic_or_claim": "hybrid remote work",
+      "status": "supported",
+      "evidence_score": 0.5546,
+      "supporting_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "evidence_snippets": [
+        "[remote_work_and_expenses_policy.pdf, page 1, part 1] Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy\nDocument: remote_work_and_expenses_policy.pdf | Page 1\n1. Hybrid Remote Work Rules\nEligible shore-based roles may work remotely up to 2 days per ",
+        "[remote_work_and_expenses_policy.pdf, page 2, part 1] Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy\nDocument: remote_work_and_expenses_policy.pdf | Page 2\n3. Meal Reimbursement Caps and Receipt Deadlines\nDaily meal reimbursement caps are $75 per",
+        "[code_of_conduct_and_benefits.pdf, page 1, part 2] ays. Cash or\ncash-equivalent gift cards of any value are strictly prohibited. 2. IT Acceptable Use and Security\nCompany laptops must use full-disk encryption and multi-factor authentication. Connecting unapproved\npersona"
+      ],
+      "gap_reason": "",
+      "recommendation": "Refuse sub-topic 3. Meal Reimbursement Caps and Receipt Deadlines as it does not directly answer the topic 'hybrid remote work'."
+    },
+    {
+      "topic_or_claim": "travel and meal expense reimbursements",
+      "status": "supported",
+      "evidence_score": 0.5993,
+      "supporting_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[remote_work_and_expenses_policy.pdf, page 2, part 1] Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy\nDocument: remote_work_and_expenses_policy.pdf | Page 2\n3. Meal Reimbursement Caps and Receipt Deadlines\nDaily meal reimbursement caps are $75 per",
+        "[remote_work_and_expenses_policy.pdf, page 2, part 2] f trip completion; late claims beyond 30 days require Finance Director sign-off. Meal expenses cannot be claimed on personal annual leave days.",
+        "[remote_work_and_expenses_policy.pdf, page 1, part 2] one-time $500 home-office ergonomic equipment stipend upon\nmanager approval. 2. Travel Class and Booking Guidelines\nAll business flights under 6 hours duration must be booked in economy class through the corporate travel"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the requested topic."
+    },
+    {
+      "topic_or_claim": "benefits enrollment",
+      "status": "supported",
+      "evidence_score": 0.3761,
+      "supporting_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[code_of_conduct_and_benefits.pdf, page 2] Meridian Maritime Services - Code of Conduct & Shore Benefits Guide\nDocument: code_of_conduct_and_benefits.pdf | Page 2\n3. Learning & Development Budget and Health Insurance\nAfter completing the 90-day probation period, ",
+        "[code_of_conduct_and_benefits.pdf, page 1, part 1] Meridian Maritime Services - Code of Conduct & Shore Benefits Guide\nDocument: code_of_conduct_and_benefits.pdf | Page 1\n1. Gifts, Hospitality, and Conflicts of Interest\nEmployees must never solicit gifts from vendors or ",
+        "[leave_and_attendance_policy.pdf, page 2, part 1] Meridian Maritime Services - Shore Staff Leave & Attendance Policy\nDocument: leave_and_attendance_policy.pdf | Page 2\n3. Parental Leave and Probation Eligibility\nAfter completing the mandatory 90-day initial probation pe"
+      ],
+      "gap_reason": "",
+      "recommendation": "Refuse sub-topic 3. Learning & Development Budget and Health Insurance as it does not directly relate to the requested topic 'benefits enrollment'."
+    },
+    {
+      "topic_or_claim": "workplace conduct",
+      "status": "supported",
+      "evidence_score": 0.2587,
+      "supporting_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "evidence_snippets": [
+        "[code_of_conduct_and_benefits.pdf, page 1, part 1] Meridian Maritime Services - Code of Conduct & Shore Benefits Guide\nDocument: code_of_conduct_and_benefits.pdf | Page 1\n1. Gifts, Hospitality, and Conflicts of Interest\nEmployees must never solicit gifts from vendors or ",
+        "[code_of_conduct_and_benefits.pdf, page 2] Meridian Maritime Services - Code of Conduct & Shore Benefits Guide\nDocument: code_of_conduct_and_benefits.pdf | Page 2\n3. Learning & Development Budget and Health Insurance\nAfter completing the 90-day probation period, ",
+        "[leave_and_attendance_policy.pdf, page 1, part 2] n the HR\nPortal at least 5 working days in advance for line-manager approval. 2. Sick Leave and Medical Certificates\nShore staff receive 12 paid sick leave days per calendar year. Employees must notify their manager befo"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the requested topic: workplace conduct."
+    }
+  ],
+  "blocking_gaps": [],
+  "warnings": [],
+  "recommended_scope_adjustments": []
+}

@@ -1,0 +1,17 @@
+Synthetic Document Generation Prompts (Reproducibility Record)
+
+Demo 1 (HR Policy Assistant — 3 synthetic HR policy PDFs):
+Prompt used to author data/demo1_hr/:
+"Create three realistic, internally consistent corporate HR policy documents for a maritime operations company ('Meridian Maritime Services') covering shore-based staff:
+1. leave_and_attendance_policy.pdf: Annual leave accrual (22 days/year, max 5 days carry-over), sick leave (12 days/year, medical certificate required after 2 consecutive days), parental leave (16 weeks primary, 4 weeks secondary), public holidays, and leave approval workflow (HR portal at least 5 working days prior for planned leave > 3 days).
+2. remote_work_and_expenses_policy.pdf: Hybrid work policy (up to 2 remote days/week for eligible shore roles after 90-day probation; core hours 10:00-15:00 local time; home-office ergonomic stipend $500 one-time), business travel and meal reimbursement caps ($75/day meals domestic, $110/day international, receipts required within 14 days, economy class for flights under 6 hours).
+3. code_of_conduct_and_benefits.pdf: Confidentiality, conflict of interest disclosure (gifts > $50 must be logged with Compliance), IT acceptable use, learning & development budget ($1,500/year with manager sign-off), and health insurance enrollment window (within 30 days of joining or November annual open enrollment).
+Ensure cross-document links (e.g., probation period referenced in remote work and benefits; expense receipts vs leave overlap) and leave salary bands, stock options, and severance formulas intentionally omitted so out-of-scope refusal can be tested."
+
+Demo 2 (Ship-Spares Procurement Assistant — 1 CSV catalogue + 2 synthetic supplier PDFs):
+Prompt used to author data/demo2_procurement/:
+"Create a realistic marine engineering ship-spares dataset for 'Nautilus Fleet Procurement':
+1. spares_catalogue.csv: 18 marine spare parts with columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location. Include realistic items like cylinder head gaskets, fuel injectors, lube oil filters, seawater pump impellers, turbocharger seal kits, bilge alarms, and navigation radar magnetrons.
+2. supplier_master_terms.pdf: Approved supplier directory (SUP-01 Nordic Marine Spares AS, SUP-02 Aegean Propulsion Parts Ltd, SUP-03 Pacific Valve & Pump Co), payment terms (Net 30, Net 45, Net 15), minimum order values, warranty periods (12 months OEM, 6 months aftermarket), and incoterms (CIF Rotterdam, FOB Piraeus, EXW Singapore).
+3. emergency_procurement_sop.pdf: Emergency AOG/Vessel-Immobilized (V-Stop) spare ordering procedure, approval thresholds (<= $2,500 Chief Engineer + Fleet Buyer; $2,501-$15,000 Technical Superintendent; > $15,000 Fleet Director), customs HS-code requirements, and air-freight surcharge rules (+18% expedited handling fee).
+Intentionally omit crew crewing wages, charter party rates, and fuel bunker spot prices so out-of-scope refusal can be tested."

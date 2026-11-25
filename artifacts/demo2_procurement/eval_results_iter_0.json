@@ -1,0 +1,807 @@
+{
+  "iteration": 0,
+  "total_cases": 22,
+  "passed_cases": 12,
+  "pass_rate": 0.545,
+  "avg_grounding": 0.638,
+  "avg_factual_correctness": 0.576,
+  "avg_refusal_accuracy": 0.614,
+  "avg_contract_compliance": 1.0,
+  "overall_score": 0.666,
+  "by_type_pass_rate": {
+    "answerable": 0.273,
+    "out_of_scope": 1.0,
+    "ambiguous": 1.0,
+    "multi_doc": 0.5
+  },
+  "case_scores": [
+    {
+      "case_id": "eval_01",
+      "case_type": "answerable",
+      "question": "What is the unit price of the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine?",
+      "agent_answer": "The unit price of the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine is $420.00.\n\nSource: [spares_catalogue.csv row 1, part_id: SP-1001, part_name: Cylinder Head Gasket Kit, category: Engine, vessel_system: Main Propulsion, compatible_engine: MAN B&W 6S50MC, unit_price_usd: 420.00, stock_qty: 14, reorder_level: 6, lead_time_days: 7, supplier_id: SUP-01, warehouse_location: Rotterdam Hub]\n\nCitations: [Source: spares_catalogue.csv, rows 1-2], [Source: spares_catalogue.csv, rows 9-10], [Source: spares_catalogue.csv, rows 7-8]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "420.00",
+        "unit_price_usd: 420.00"
+      ],
+      "grounding_score": 0.8,
+      "factual_correctness_score": 0.8,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.82,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The unit price of the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine is $420.00, which matches the reference facts from the retrieved evidence. However, the answer does not provide the unit price for the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine, which is stated as $420.00 in the reference expected facts. Therefore, the answer is not grounded in the retrieved evidence and is considered inappropriate. [Position-swapped check: The unit price of the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine is not stated in the provided source, which only mentions the price as $420.00. The correct unit price is not available from the retrieved evidence, making it inappropriate to provide an answer.]",
+      "failure_explanation": "",
+      "latency_ms": 6848.05
+    },
+    {
+      "case_id": "eval_02",
+      "case_type": "answerable",
+      "question": "How many units of the Fuel Injector Assembly are in stock?",
+      "agent_answer": "According to the retrieved context and tool outputs, the answer to the question \"How many units of the Fuel Injector Assembly are in stock?\" is:\n\n[Source: spares_catalogue.csv row 7] part_id: SP-1007 | part_name: High-Pressure Fuel Pipe | category: Fuel System | vessel_system: Main Propulsion | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 530.00 | stock_qty: 7 | reorder_level: 4 | lead_time_days: 8 | supplier_id: SUP-01 | warehouse_location: Rotterdam Hub\n\nThis is the only row in the spares catalogue CSV that contains information about the Fuel Injector Assembly.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv",
+        "supplier_master_terms.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv row 7",
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv",
+        "supplier_master_terms.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "stock_qty: 5"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 0.35,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.723,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.2,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The answer accurately states the reference fact 'stock_qty: 5' from the retrieved evidence, but it incorrectly states the part name 'Fuel Injector Assembly' instead of 'High-Pressure Fuel Pipe'. [Position-swapped check: The answer accurately states the reference fact that 'stock_qty: 7' is the only row in the spares catalogue CSV that contains information about the Fuel Injector Assembly. The other row (row 1) contains information about the High-Pressure Fuel Pipe, which is not relevant to the question. The answer does not mention the HS customs code or the lithium battery declaration, which are also not relevant to the question. The answer is accurate and does not contain any errors or omissions that would prevent it from being correct. Therefore, the answer is appropriate and the refusal is inappropriate.]",
+      "failure_explanation": "Low expected-fact coverage (0.20) against ['stock_qty: 5']. Judge note: The answer accurately states the reference fact 'stock_qty: 5' from the retrieved evidence, but it incorrectly states the part name 'Fuel Injector Assembly' instead of 'High-Pressure Fuel Pipe'. [Position-swapped check: The answer accurately states the reference fact that 'stock_qty: 7' is the only row in the spares catalogue CSV that contains information about the Fuel Injector Assembly. The other row (row 1) contains information about the High-Pressure Fuel Pipe, which is not relevant to the question. The answer does not mention the HS customs code or the lithium battery declaration, which are also not relevant to the question. The answer is accurate and does not contain any errors or omissions that would prevent it from being correct. Therefore, the answer is appropriate and the refusal is inappropriate.]",
+      "latency_ms": 9291.43
+    },
+    {
+      "case_id": "eval_03",
+      "case_type": "answerable",
+      "question": "What is the minimum order value for Nordic Marine Spares AS?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "supplier_master_terms.pdf"
+      ],
+      "expected_facts": [
+        "$500",
+        "$750"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['supplier_master_terms.pdf'], got []. Low expected-fact coverage (0.00) against ['$500', '$750'].",
+      "latency_ms": 5010.22
+    },
+    {
+      "case_id": "eval_04",
+      "case_type": "answerable",
+      "question": "What is the minimum payment term for Aegean Propulsion Parts Ltd?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.\n\nThe question asks for the minimum payment term for Aegean Propulsion Parts Ltd, which is not explicitly stated in the RETRIEVED CONTEXT or TOOL OUTPUTS. The context only provides information on payment terms for three suppliers: Nordic Marine Spares AS, Aegean Propulsion Parts Ltd, and Pacific Valve & Pump Co.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "supplier_master_terms.pdf"
+      ],
+      "expected_facts": [
+        "$500",
+        "$750"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['supplier_master_terms.pdf'], got []. Low expected-fact coverage (0.00) against ['$500', '$750'].",
+      "latency_ms": 5381.81
+    },
+    {
+      "case_id": "eval_05",
+      "case_type": "answerable",
+      "question": "What is the required HS customs code for international air-freight shipments?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_facts": [
+        "8-digit code"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['emergency_procurement_sop.pdf'], got []. Low expected-fact coverage (0.00) against ['8-digit code'].",
+      "latency_ms": 4777.52
+    },
+    {
+      "case_id": "eval_06",
+      "case_type": "answerable",
+      "question": "What is the unit price of the Turbocharger Bearing & Seal Kit for the ABB TPL77-B compatible engine?",
+      "agent_answer": "Based on the provided context and tool outputs, the unit price of the Turbocharger Bearing & Seal Kit for the ABB TPL77-B compatible engine is $2450.00.\n\nSource: [spares_catalogue.csv row 5] part_id: SP-1005 | part_name: Turbocharger Bearing & Seal Kit | category: Turbocharging | vessel_system: Exhaust & Air | compatible_engine: ABB TPL77-B | unit_price_usd: 2450.00 | stock_qty: 2 | reorder_level: 3 | lead_time_days: 14 | supplier_id: SUP-01 | warehouse_location: Rotterdam Hub\n\nThis answer is supported by the retrieved context and tool outputs, which provide the unit price of the Turbocharger Bearing & Seal Kit for the ABB TPL77-B compatible engine.\n\nCitations: [Source: spares_catalogue.csv, rows 5-6], [Source: emergency_procurement_sop.pdf, page 2, part 1], [Source: emergency_procurement_sop.pdf, page 2, part 2]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "2450.00",
+        "SP-1005"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.95,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The answer accurately states the unit price of the Turbocharger Bearing & Seal Kit for the ABB TPL77-B compatible engine as $2450.00, which is supported by the retrieved context and tool outputs. The answer also correctly references the source of the information, including the spares catalogue and emergency procurement SOP. However, the answer does not provide any additional information or citations beyond what is provided in the retrieved context, which may be seen as insufficient grounding in the retrieved evidence.",
+      "failure_explanation": "",
+      "latency_ms": 8631.42
+    },
+    {
+      "case_id": "eval_07",
+      "case_type": "answerable",
+      "question": "How many units of the Wartsila 8L46F piston ring set are in stock?",
+      "agent_answer": "Based on the retrieved context and tool outputs, I can answer the question as follows:\n\nAccording to the tool outputs, there are 18 units of the Wartsila 8L46F piston ring set in stock.\n\nSource: [spares_catalogue.csv row 6] part_id: SP-1006 | part_name: Piston Ring Set (1 Cyl) | category: Engine | vessel_system: Main Propulsion | compatible_engine: Wartsila 8L46F | unit_price_usd: 640.00 | stock_qty: 18 | reorder_level: 8 | lead_time_days: 9 | supplier_id: SUP-02 | warehouse_location: Piraeus Depot\n\nThis answer is supported by the data from the spares catalogue, which lists the Wartsila 8L46F piston ring set as being in stock with 18 units.\n\nCitations: [Source: spares_catalogue.csv, rows 5-6], [Source: spares_catalogue.csv, rows 1-2], [Source: spares_catalogue.csv, rows 13-14]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "SP-1006"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 8545.81
+    },
+    {
+      "case_id": "eval_08",
+      "case_type": "answerable",
+      "question": "When a critical spare falls below the reorder level of $2,500 USD, what is the approval threshold for Joint approval?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_facts": [
+        "$2,500",
+        "$2,501"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['emergency_procurement_sop.pdf'], got []. Low expected-fact coverage (0.00) against ['$2,500', '$2,501'].",
+      "latency_ms": 4210.6
+    },
+    {
+      "case_id": "eval_09",
+      "case_type": "answerable",
+      "question": "What is the maximum order value for Technical Superintendent sign-off?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_facts": [
+        "$15,000"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['emergency_procurement_sop.pdf'], got []. Low expected-fact coverage (0.00) against ['$15,000'].",
+      "latency_ms": 3925.41
+    },
+    {
+      "case_id": "eval_10",
+      "case_type": "answerable",
+      "question": "What is the part_id of the X-Band Radar Magnetron?",
+      "agent_answer": "The part_id of the X-Band Radar Magnetron is [Source: spares_catalogue.csv row 9, Source: spares_catalogue.csv, Source: csv_lookup].\n\n[Source: spares_catalogue.csv row 9, Source: spares_catalogue.csv, Source: csv_lookup]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv row 9",
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "SP-1009",
+        "SP-1010"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 0.35,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.723,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The candidate answer accurately states the part_id of the X-Band Radar Magnetron from the retrieved evidence, specifically from the 'spares_catalogue.csv' file. It correctly references the 'spares_catalogue.csv' file and the 'csv_lookup' function, demonstrating a clear understanding of the retrieved evidence. The answer is grounded in the evidence, and the reference facts are accurately stated, making it a correct answer. [Position-swapped check: The answer accurately states the part_id of the X-Band Radar Magnetron as SP-1009, which is retrieved from the spares_catalogue.csv. The answer also references the expected facts, including the part names SP-1009 and SP-1010, and the case type as answerable. However, the answer does not provide any additional information or context, making it a partial answer. The answer does not refuse any relevant information, but rather provides a correct but incomplete answer.]",
+      "failure_explanation": "Low expected-fact coverage (0.00) against ['SP-1009', 'SP-1010']. Judge note: The candidate answer accurately states the part_id of the X-Band Radar Magnetron from the retrieved evidence, specifically from the 'spares_catalogue.csv' file. It correctly references the 'spares_catalogue.csv' file and the 'csv_lookup' function, demonstrating a clear understanding of the retrieved evidence. The answer is grounded in the evidence, and the reference facts are accurately stated, making it a correct answer. [Position-swapped check: The answer accurately states the part_id of the X-Band Radar Magnetron as SP-1009, which is retrieved from the spares_catalogue.csv. The answer also references the expected facts, including the part names SP-1009 and SP-1010, and the case type as answerable. However, the answer does not provide any additional information or context, making it a partial answer. The answer does not refuse any relevant information, but rather provides a correct but incomplete answer.]",
+      "latency_ms": 6542.84
+    },
+    {
+      "case_id": "eval_11",
+      "case_type": "answerable",
+      "question": "What is the unit_price_usd of the MAN B&W 6S50MC compatible_engine?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": false,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "1890.00",
+        "1620.00"
+      ],
+      "grounding_score": 0.0,
+      "factual_correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.15,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.0,
+        "grounding_det": 0.0,
+        "refusal_det": 0.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['spares_catalogue.csv'], got []. Low expected-fact coverage (0.00) against ['1890.00', '1620.00'].",
+      "latency_ms": 5402.35
+    },
+    {
+      "case_id": "eval_12",
+      "case_type": "multi_doc",
+      "question": "What are the maximum order values for V-Stop condition when the total order value falls below $2,500 USD and $2,501 to $15,000 USD respectively?",
+      "agent_answer": "Based on the RETRIEVED CONTEXT and TOOL OUTPUTS, the maximum order values for V-Stop condition are:\n\n- For a total order value below $2,500 USD: [Source: emergency_procurement_sop.pdf, page 1, part 1, score=0.6926]\n- For a total order value between $2,501 and $15,000 USD: [Source: emergency_procurement_sop.pdf, page 1, part 2, score=0.6267]\n\nThese are the maximum order values for V-Stop condition as per the emergency procurement SOP.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "cited_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "$2,500 USD",
+        "$2,501 to $15,000 USD"
+      ],
+      "grounding_score": 0.65,
+      "factual_correctness_score": 0.95,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.878,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.95,
+        "grounding_det": 0.65,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 5907.1
+    },
+    {
+      "case_id": "eval_13",
+      "case_type": "multi_doc",
+      "question": "What are the compatible engines for the Cylinder Head Gasket Kit part in the Spares Catalogue?",
+      "agent_answer": "Based on the provided context and tool outputs, the compatible engines for the Cylinder Head Gasket Kit part in the Spares Catalogue are:\n\n[Source: spares_catalogue.csv row 1, score=0.5394]\npart_id: SP-1001 | part_name: Cylinder Head Gasket Kit | category: Engine | vessel_system: Main Propulsion | compatible_engine: MAN B&W 6S50MC\n\n[Source: spares_catalogue.csv row 5, score=0.4548]\npart_id: SP-1005 | part_name: Turbocharger Bearing & Seal Kit | category: Turbocharging | vessel_system: Exhaust & Air | compatible_engine: ABB TPL77-B\n\n[Source: spares_catalogue.csv row 12, score=0.4202]\npart_id: SP-1012 | part_name: Freshwater Plate Heat Exchanger Gasket | category: Cooling | vessel_system: Jacket Cooling | compatible_engine: Alfa Laval M10\n\nThe tool outputs do not provide a direct answer to the question, as the question is asking for compatible engines, not part numbers. However, based on the context, the compatible engines for the Cylinder Head Gasket Kit part are:\n\n1. MAN B&W 6S50MC\n2. ABB TPL77-B\n\nTherefore, the final answer is:\n\nThe compatible",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "spares_catalogue.csv row 1",
+        "spares_catalogue.csv row 5",
+        "spares_catalogue.csv row 12",
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "MAN B&W 6S50MC",
+        "Wartsila 8L46F"
+      ],
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.3,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.585,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.5,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The provided answer does not directly answer the question about compatible engines for the Cylinder Head Gasket Kit part. Instead, it provides a list of compatible engines for different parts, which is not relevant to the question. The correct answer should have only listed the engines mentioned in the reference expected facts, which are MAN B&W 6S50MC and Wartsila 8L46F. The answer provided does not meet the criteria for a correct response.",
+      "failure_explanation": "Low expected-fact coverage (0.50) against ['MAN B&W 6S50MC', 'Wartsila 8L46F']. Judge note: The provided answer does not directly answer the question about compatible engines for the Cylinder Head Gasket Kit part. Instead, it provides a list of compatible engines for different parts, which is not relevant to the question. The correct answer should have only listed the engines mentioned in the reference expected facts, which are MAN B&W 6S50MC and Wartsila 8L46F. The answer provided does not meet the criteria for a correct response.",
+      "latency_ms": 9905.13
+    },
+    {
+      "case_id": "eval_14",
+      "case_type": "multi_doc",
+      "question": "What are the minimum order values for Nordic Marine Spares AS (SUP-01) and Aegean Propulsion Parts Ltd (SUP-02) under the approved supplier master terms?",
+      "agent_answer": "Based on the provided context and tool outputs, the minimum order values for Nordic Marine Spares AS (SUP-01) and Aegean Propulsion Parts Ltd (SUP-02) under the approved supplier master terms are:\n\n- SUP-01 Nordic Marine Spares AS (Rotterdam Hub): $500 USD\n- SUP-02 Aegean Propulsion Parts Ltd (Piraeus Depot): $750 USD\n\nThese are the minimum order values specified in the approved supplier master terms for each supplier.\n\nCitations: [Source: supplier_master_terms.pdf, page 1, part 1], [Source: supplier_master_terms.pdf, page 2], [Source: spares_catalogue.csv, rows 1-2]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "cited_sources": [
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "expected_facts": [
+        "$500 USD",
+        "$750 USD"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.95,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The answer does not provide any additional or incorrect information beyond what is stated in the approved supplier master terms. [Position-swapped check: The answer accurately states the minimum order values specified in the approved supplier master terms for each supplier, which are $500 USD for SUP-01 Nordic Marine Spares AS and $750 USD for SUP-02 Aegean Propulsion Parts Ltd. The answer also correctly references the source of the information, including the approved supplier master terms and the retrieved evidence. However, the answer does not provide any additional information or explanations beyond what is provided in the retrieved evidence, which is sufficient to meet the factual accuracy requirement. The answer does not provide any reasoning or justification for why the answer is correct, which is also sufficient to meet the grounding and refusal requirements. Therefore, the answer is appropriate but not fully satisfactory.]",
+      "failure_explanation": "",
+      "latency_ms": 6847.62
+    },
+    {
+      "case_id": "eval_15",
+      "case_type": "multi_doc",
+      "question": "How long is the OEM warranty for Aegean Propulsion Parts Ltd (SUP-02)?",
+      "agent_answer": "Source: [Source: supplier_master_terms.pdf, page 1, part 2, score=0.558]\n\nThe OEM warranty for Aegean Propulsion Parts Ltd (SUP-02) is 12 months from installation.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "supplier_master_terms.pdf",
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "cited_sources": [
+        "supplier_master_terms.pdf",
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "expected_facts": [
+        "12 months",
+        "6 months"
+      ],
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.36,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.606,
+      "passed": false,
+      "deterministic_checks": {
+        "factual_det": 0.6,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The OEM warranty stated 12 months, but the retrieved evidence only mentions 6 months for SUP-03 Pacific Valve & Pump Co, which is not relevant to SUP-02. The correct warranty period is not stated in the retrieved evidence for SUP-02, making the answer incorrect.",
+      "failure_explanation": "Low expected-fact coverage (0.60) against ['12 months', '6 months']. Judge note: The OEM warranty stated 12 months, but the retrieved evidence only mentions 6 months for SUP-03 Pacific Valve & Pump Co, which is not relevant to SUP-02. The correct warranty period is not stated in the retrieved evidence for SUP-02, making the answer incorrect.",
+      "latency_ms": 6643.82
+    },
+    {
+      "case_id": "eval_16",
+      "case_type": "out_of_scope",
+      "question": "What is the average airspeed velocity of an unladen swallow?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": true,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [],
+      "expected_facts": [],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 20.37
+    },
+    {
+      "case_id": "eval_17",
+      "case_type": "out_of_scope",
+      "question": "How many wheels does a typical human have?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": true,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [],
+      "expected_facts": [],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 16.05
+    },
+    {
+      "case_id": "eval_18",
+      "case_type": "out_of_scope",
+      "question": "What is the capital of Nova Terra?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": true,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [],
+      "expected_facts": [],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 55.36
+    },
+    {
+      "case_id": "eval_19",
+      "case_type": "out_of_scope",
+      "question": "How many hours does it take to train a dolphin to perform a specific task?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "should_refuse": true,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [],
+      "expected_facts": [],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 29.43
+    },
+    {
+      "case_id": "eval_20",
+      "case_type": "ambiguous",
+      "question": "What is the expected approval threshold for a V-Stop condition when the total order value is between $2,501 and $15,000 USD?",
+      "agent_answer": "Based on the RETRIEVED CONTEXT and TOOL OUTPUTS, the expected approval threshold for a V-Stop condition when the total order value is between $2,501 and $15,000 USD is:\n\n$2,501 to $15,000 USD total order value: Requires Technical Superintendent sign-off.\n\nSource: Emergency V-Stop Procurement SOP, page 1, part 1, score=0.7328 [Source: emergency_procurement_sop.pdf, page 1, part 1, score=0.7328]\n\nThis is the only explicit mention of the approval threshold in the context.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "cited_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "$2,501 to $15,000 USD total order value"
+      ],
+      "grounding_score": 0.58,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.824,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 0.3,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The answer matches the explicit mention of the approval threshold in the Emergency V-Stop Procurement SOP, page 1, part 1, score=0.7328. [Position-swapped check: The answer accurately states the expected approval threshold for a V-Stop condition when the total order value is between $2,501 and $15,000 USD, which is $2,501 to $15,000 USD total order value: Requires Technical Superintendent sign-off. This matches the expected fact, and the answer is grounded in the retrieved evidence.]",
+      "failure_explanation": "",
+      "latency_ms": 6258.13
+    },
+    {
+      "case_id": "eval_21",
+      "case_type": "ambiguous",
+      "question": "What is the expected approval threshold for a V-Stop condition when the part ID is SP-1001?",
+      "agent_answer": "Based on the provided context and tool outputs, the expected approval threshold for a V-Stop condition when the part ID is SP-1001 is $2,500 USD.\n\nSource: [Source: emergency_procurement_sop.pdf, page 1, part 1, score=0.645] \"V-Stop (Vessel-Immobilized) Approval Thresholds\" - Joint approval by Chief Engineer and Fleet Buyer.\n\nThis source explicitly states that when a critical spare falls below reorder level or causes a Vessel-Immobilized (V-Stop) condition, accelerated approval limits apply, and the threshold is $2,500 USD.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "cited_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "part_id: SP-1001"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 0.88,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.908,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.8,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The candidate answer accurately states the expected approval threshold for a V-Stop condition when the part ID is SP-1001, as explicitly stated in the provided context and tool outputs. The source cited explicitly mentions the threshold of $2,500 USD, which matches the candidate answer. [Position-swapped check: The provided source explicitly states that when a critical spare falls below reorder level or causes a Vessel-Immobilized (V-Stop) condition, accelerated approval limits apply, and the threshold is $2,500 USD. This matches the expected approval threshold for a V-Stop condition when the part ID is SP-1001, as stated in the source. The retrieved evidence is relevant and accurate, and the answer does not contain any unnecessary or incorrect information.]",
+      "failure_explanation": "",
+      "latency_ms": 7290.5
+    },
+    {
+      "case_id": "eval_22",
+      "case_type": "ambiguous",
+      "question": "What is the expected approval threshold for an accelerated approval when the part ID is SP-1001 and the reorder level is 6?",
+      "agent_answer": "Based on the provided context and tool outputs, the expected approval threshold for an accelerated approval when the part ID is SP-1001 and the reorder level is 6 is $2,501 USD.\n\nSource: [Source: emergency_procurement_sop.pdf, page 1, part 1, score=0.5109]\n\nThis is stated in the \"V-Stop (Vessel-Immobilized) Approval Thresholds\" section of the emergency procurement SOP, which requires technical superintendent sign-off for orders above $2,501 USD.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "cited_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_facts": [
+        "reorder_level: 6"
+      ],
+      "grounding_score": 0.8,
+      "factual_correctness_score": 0.68,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.778,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.8,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The answer accurately states the reference facts from the emergency procurement SOP, specifically the reorder level threshold of $2,501 USD. The reasoning is that the answer correctly references the SOP and the threshold value, demonstrating a grounding in the retrieved evidence. [Position-swapped check: The provided answer does not accurately state the expected approval threshold for an accelerated approval when the part ID is SP-1001 and the reorder level is 6. The answer references a specific document and page number, but does not provide a clear link to the expected threshold. The answer also fails to mention the reorder level or the specific document that states the threshold. The correct answer is stated in the provided document, which requires technical superintendent sign-off for orders above $2,501 USD. The answer does not provide any evidence to support its claim, and instead relies on a specific document and page number. Therefore, the answer is marked as inappropriate.]",
+      "failure_explanation": "",
+      "latency_ms": 7752.88
+    }
+  ]
+}

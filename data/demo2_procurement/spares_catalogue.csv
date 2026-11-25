@@ -1,0 +1,19 @@
+part_id,part_name,category,vessel_system,compatible_engine,unit_price_usd,stock_qty,reorder_level,lead_time_days,supplier_id,warehouse_location
+SP-1001,Cylinder Head Gasket Kit,Engine,Main Propulsion,MAN B&W 6S50MC,420.00,14,6,7,SUP-01,Rotterdam Hub
+SP-1002,Fuel Injector Assembly,Fuel System,Main Propulsion,Wartsila 8L46F,1180.00,5,4,10,SUP-02,Piraeus Depot
+SP-1003,Lube Oil Duplex Filter Element,Filtration,Lubrication,MAN B&W 6S50MC,95.50,42,15,5,SUP-01,Rotterdam Hub
+SP-1004,Seawater Cooling Pump Impeller,Cooling,Auxiliary Cooling,Yanmar 6EY22LW,310.00,9,5,6,SUP-03,Singapore Hub
+SP-1005,Turbocharger Bearing & Seal Kit,Turbocharging,Exhaust & Air,ABB TPL77-B,2450.00,2,3,14,SUP-01,Rotterdam Hub
+SP-1006,Piston Ring Set (1 Cyl),Engine,Main Propulsion,Wartsila 8L46F,640.00,18,8,9,SUP-02,Piraeus Depot
+SP-1007,High-Pressure Fuel Pipe,Fuel System,Main Propulsion,MAN B&W 6S50MC,530.00,7,4,8,SUP-01,Rotterdam Hub
+SP-1008,Bilge High-Level Float Switch,Safety,Bilge & Ballast,Universal Marine,145.00,24,10,4,SUP-03,Singapore Hub
+SP-1009,X-Band Radar Magnetron,Navigation,Bridge Electronics,Furuno FAR-2827,1890.00,3,2,12,SUP-03,Singapore Hub
+SP-1010,Exhaust Valve Spindle,Engine,Main Propulsion,MAN B&W 6S50MC,1620.00,4,4,11,SUP-02,Piraeus Depot
+SP-1011,Starting Air Compressor Valve,Pneumatics,Starting Air,Sperre HL2/77,275.00,11,5,6,SUP-01,Rotterdam Hub
+SP-1012,Freshwater Plate Heat Exchanger Gasket,Cooling,Jacket Cooling,Alfa Laval M10,68.00,60,20,5,SUP-01,Rotterdam Hub
+SP-1013,Ballast Butterfly Valve DN150,Valves,Bilge & Ballast,Universal Marine,490.00,6,4,7,SUP-03,Singapore Hub
+SP-1014,Main Bearing Shell Pair,Engine,Main Propulsion,Wartsila 8L46F,980.00,8,4,10,SUP-02,Piraeus Depot
+SP-1015,Oily Water Separator Coalescer,Environmental,Bilge Treatment,RWO SKIT/S-DEB,360.00,10,6,6,SUP-03,Singapore Hub
+SP-1016,Governor Actuator Control Unit,Controls,Main Propulsion,Woodward PGA-200,3150.00,1,2,18,SUP-02,Piraeus Depot
+SP-1017,Boiler Flame Scanner Sensor,Steam,Auxiliary Boiler,Aalborg OS-120,415.00,7,4,7,SUP-01,Rotterdam Hub
+SP-1018,EPIRB Lithium Battery Pack,Safety,GMDSS Lifesaving,Jotron Tron 60S,295.00,12,6,9,SUP-03,Singapore Hub

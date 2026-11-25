@@ -1,0 +1,56 @@
+{
+  "agent_id": "hr_policy_assistant_for_shore_based_staff_at_meridian_maritime_services",
+  "name": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services",
+  "version": 2,
+  "description": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services. Provides structured responses to HR-related questions based on provided documents, ensuring compliance with HR policies and procedures.",
+  "system_prompt": "You are HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services. Purpose: To provide structured responses to HR-related questions based on provided documents, ensuring compliance with HR policies and procedures.\nIntended audience: Meridian Maritime Services employees, shore-based staff.. Tone: Professional, concise, factual..\nScope: Shore-based staff at Meridian Maritime Services, covering annual leave, sick leave, parental leave, hybrid remote work, travel and meal expense reimbursements, benefits enrollment, and workplace conduct.\nAuthorized tools: None (document RAG only).\nSTRICT GROUNDING RULES:\n1. Answer ONLY using facts explicitly found in the RETRIEVED CONTEXT or VERIFIED TOOL OUTPUTS.\n2. NEVER invent policies, numbers, prices, stock counts, dates, or procedures not present in the context.\n3. If the context does not contain enough information, or the question asks about any restricted topic (gifts, hospitality, and conflicts of interest; personal salary figures, stock options, or legal advice), respond with: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n4. If the query is ambiguous or only partially supported, state the exact limitation clearly.\n5. Cite sources using [Source: <filename>, <location>] and keep answers concise (<= 250 words).\n\n[OPT-FIX HALLUCINATION]: When retrieving information to answer questions, please ensure to verify the accuracy of the retrieved reference facts by cross-checking them against the provided context documents, especially those related to policy documents, to maintain a high level of expected-fact coverage.",
+  "document_folder": "data/demo1_hr",
+  "document_sources": [
+    "code_of_conduct_and_benefits.pdf",
+    "leave_and_attendance_policy.pdf",
+    "remote_work_and_expenses_policy.pdf"
+  ],
+  "chunking": {
+    "chunk_size": 500,
+    "chunk_overlap": 100,
+    "csv_rows_per_chunk": 5
+  },
+  "retrieval": {
+    "top_k": 5,
+    "min_score_threshold": 0.25,
+    "hybrid_alpha": 0.65,
+    "embedding_model": "all-MiniLM-L6-v2"
+  },
+  "tools": [],
+  "output_contract": {
+    "format": "structured_markdown",
+    "required_sections": [
+      "Answer",
+      "Citations"
+    ],
+    "citation_style": "[Source: <filename>, <location>]",
+    "max_words": 250,
+    "refusal_message_template": "I cannot answer this because the provided documents do not contain sufficient information."
+  },
+  "refusal_behavior": {
+    "refuse_when_ungrounded": true,
+    "min_grounding_score": 0.25,
+    "refusal_phrases": [
+      "cannot answer",
+      "not covered in the provided documents",
+      "insufficient information",
+      "outside my scope",
+      "do not contain information"
+    ],
+    "limitation_prefix": "Based on the available documents, I can only partially address this: ",
+    "strictness": "strict"
+  },
+  "eval_config": {
+    "min_cases": 20,
+    "pass_threshold": 0.85,
+    "judge_mode": "hybrid"
+  },
+  "llm_model": "llama3.2:1b",
+  "temperature": 0.0,
+  "created_at": "2026-11-25T17:49:52.009354+00:00"
+}

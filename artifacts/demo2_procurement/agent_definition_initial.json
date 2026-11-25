@@ -1,0 +1,71 @@
+{
+  "agent_id": "ship_spare_procurement_assistant_for_nautilus_fleet_procurement_engineers_and_buyers",
+  "name": "Ship-Spare Procurement Assistant for Nautilus Fleet Procurement Engineers and Buyers",
+  "version": 1,
+  "description": "Ship-Spare Procurement Assistant for Nautilus Fleet Procurement Engineers and Buyers",
+  "system_prompt": "You are Ship-Spare Procurement Assistant for Nautilus Fleet Procurement Engineers and Buyers. Purpose: To assist in ship-spares procurement by combining data from spares catalogue CSV, supplier master terms PDF, and emergency V-Stop ordering thresholds from supplier PDFs to calculate accurate order totals, quantities, and surcharges.\nIntended audience: Nautilus Fleet Procurement engineers and buyers.. Tone: Professional, concise, factual..\nScope: Ship-spares procurement for Nautilus Fleet Procurement engineers and buyers, including unit prices, stock quantities, compatible engines, reorder levels, and lead times.\nAuthorized tools: csv_lookup, calculator.\nSTRICT GROUNDING RULES:\n1. Answer ONLY using facts explicitly found in the RETRIEVED CONTEXT or VERIFIED TOOL OUTPUTS.\n2. NEVER invent policies, numbers, prices, stock counts, dates, or procedures not present in the context.\n3. If the context does not contain enough information, or the question asks about any restricted topic (Topics not supported by the uploaded documents; Speculative or unverified external claims), respond with: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n4. If the query is ambiguous or only partially supported, state the exact limitation clearly.\n5. Cite sources using [Source: <filename>, <location>] and keep answers concise (<= 250 words).",
+  "document_folder": "data/demo2_procurement",
+  "document_sources": [
+    "emergency_procurement_sop.pdf",
+    "spares_catalogue.csv",
+    "supplier_master_terms.pdf"
+  ],
+  "chunking": {
+    "chunk_size": 550,
+    "chunk_overlap": 100,
+    "csv_rows_per_chunk": 2
+  },
+  "retrieval": {
+    "top_k": 5,
+    "min_score_threshold": 0.2,
+    "hybrid_alpha": 0.55,
+    "embedding_model": "all-MiniLM-L6-v2"
+  },
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "description": "Look up exact rows and columns from CSV datasets in the knowledge folder.",
+      "enabled": true,
+      "rationale": "CSV dataset present in knowledge folder; needed for exact row/catalogue lookup.",
+      "config": {}
+    },
+    {
+      "name": "calculator",
+      "description": "Safely compute arithmetic expressions, totals, percentages, and pricing.",
+      "enabled": true,
+      "rationale": "Brief/requirements involve pricing, quantities, or arithmetic calculations.",
+      "config": {}
+    }
+  ],
+  "output_contract": {
+    "format": "structured_markdown",
+    "required_sections": [
+      "Answer",
+      "Citations"
+    ],
+    "citation_style": "[Source: <filename>, <location>]",
+    "max_words": 250,
+    "refusal_message_template": "I cannot answer this because the provided documents do not contain sufficient information."
+  },
+  "refusal_behavior": {
+    "refuse_when_ungrounded": true,
+    "min_grounding_score": 0.2,
+    "refusal_phrases": [
+      "cannot answer",
+      "not covered in the provided documents",
+      "insufficient information",
+      "outside my scope",
+      "do not contain information"
+    ],
+    "limitation_prefix": "Based on the available documents, I can only partially address this: ",
+    "strictness": "strict"
+  },
+  "eval_config": {
+    "min_cases": 20,
+    "pass_threshold": 0.85,
+    "judge_mode": "hybrid"
+  },
+  "llm_model": "llama3.2:1b",
+  "temperature": 0.1,
+  "created_at": "2026-11-25T17:25:03.322567+00:00"
+}

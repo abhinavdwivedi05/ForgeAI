@@ -1,0 +1,169 @@
+{
+  "overall_status": "supported",
+  "can_proceed": true,
+  "supported_count": 10,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "items": [
+    {
+      "topic_or_claim": "spare_parts",
+      "status": "supported",
+      "evidence_score": 0.3915,
+      "supporting_sources": [
+        "supplier_master_terms.pdf",
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[supplier_master_terms.pdf, page 1, part 1] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 1\n1. Approved Supplier Directory and Commercial Terms\nSUP-01 Nordic Marine Spares AS (Rotterdam): Payment terms Net 3",
+        "[emergency_procurement_sop.pdf, page 1, part 1] Nautilus Fleet Procurement - Emergency V-Stop Procurement SOP\nDocument: emergency_procurement_sop.pdf | Page 1\n1. V-Stop (Vessel-Immobilized) Approval Thresholds\nWhen a critical spare falls below reorder level or causes ",
+        "[spares_catalogue.csv, table summary] CSV Catalogue/Table: spares_catalogue.csv\nColumns (11): part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nTotal Rows"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic of spare parts."
+    },
+    {
+      "topic_or_claim": "unit_prices",
+      "status": "supported",
+      "evidence_score": 0.3201,
+      "supporting_sources": [
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[spares_catalogue.csv, rows 11-15] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 11: part_id: SP-1011 | part_na",
+        "[spares_catalogue.csv, rows 16-18] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 16: part_id: SP-1016 | part_na",
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail is found in the evidence. The retrieved document evidence supports the topic of unit prices."
+    },
+    {
+      "topic_or_claim": "stock_quantities",
+      "status": "supported",
+      "evidence_score": 0.3812,
+      "supporting_sources": [
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[spares_catalogue.csv, table summary] CSV Catalogue/Table: spares_catalogue.csv\nColumns (11): part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nTotal Rows",
+        "[spares_catalogue.csv, rows 16-18] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 16: part_id: SP-1016 | part_na",
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail is present in the evidence. The retrieved document evidence supports the topic of stock quantities."
+    },
+    {
+      "topic_or_claim": "compatible_engines",
+      "status": "supported",
+      "evidence_score": 0.2658,
+      "supporting_sources": [
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam",
+        "[spares_catalogue.csv, rows 1-5] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 1: part_id: SP-1001 | part_nam",
+        "[spares_catalogue.csv, rows 16-18] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 16: part_id: SP-1016 | part_na"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail is present in the evidence. The retrieved document evidence supports the requested topic 'compatible_engines'."
+    },
+    {
+      "topic_or_claim": "reorder_levels",
+      "status": "supported",
+      "evidence_score": 0.2577,
+      "supporting_sources": [
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[spares_catalogue.csv, rows 1-5] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 1: part_id: SP-1001 | part_nam",
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam",
+        "[spares_catalogue.csv, rows 11-15] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 11: part_id: SP-1011 | part_na"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail is present in the evidence. The retrieved document provides relevant information about spare parts, including reorder levels. However, the topic 'reorder_levels' is not explicitly stated in the evidence. Consider adding a clear topic or claim to the evidence to support the requested topic."
+    },
+    {
+      "topic_or_claim": "lead_times",
+      "status": "supported",
+      "evidence_score": 0.3025,
+      "supporting_sources": [
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam",
+        "[spares_catalogue.csv, rows 11-15] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 11: part_id: SP-1011 | part_na",
+        "[spares_catalogue.csv, rows 16-18] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 16: part_id: SP-1016 | part_na"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail is present in the evidence. The retrieved document evidence supports the requested topic of lead times."
+    },
+    {
+      "topic_or_claim": "approved_supplier_payment_terms",
+      "status": "supported",
+      "evidence_score": 0.4536,
+      "supporting_sources": [
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[supplier_master_terms.pdf, page 1, part 1] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 1\n1. Approved Supplier Directory and Commercial Terms\nSUP-01 Nordic Marine Spares AS (Rotterdam): Payment terms Net 3",
+        "[supplier_master_terms.pdf, page 2] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 2\n2. Non-Conforming Goods and Warranty Claims\nInspecting engineers must report visible transit damage or wrong part n",
+        "[supplier_master_terms.pdf, page 1, part 2] order value $750 USD, OEM warranty 12 months and aftermarket warranty 6 months. SUP-03 Pacific Valve & Pump Co (Singapore): Payment terms Net 15 days, Incoterm EXW Singapore,\nminimum order value $300 USD, standard warran"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic of approved supplier payment terms."
+    },
+    {
+      "topic_or_claim": "warranties",
+      "status": "supported",
+      "evidence_score": 0.2435,
+      "supporting_sources": [
+        "supplier_master_terms.pdf",
+        "emergency_procurement_sop.pdf"
+      ],
+      "evidence_snippets": [
+        "[supplier_master_terms.pdf, page 2] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 2\n2. Non-Conforming Goods and Warranty Claims\nInspecting engineers must report visible transit damage or wrong part n",
+        "[supplier_master_terms.pdf, page 1, part 2] order value $750 USD, OEM warranty 12 months and aftermarket warranty 6 months. SUP-03 Pacific Valve & Pump Co (Singapore): Payment terms Net 15 days, Incoterm EXW Singapore,\nminimum order value $300 USD, standard warran",
+        "[supplier_master_terms.pdf, page 1, part 1] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 1\n1. Approved Supplier Directory and Commercial Terms\nSUP-01 Nordic Marine Spares AS (Rotterdam): Payment terms Net 3"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic of warranties."
+    },
+    {
+      "topic_or_claim": "incoterms",
+      "status": "supported",
+      "evidence_score": 0.1593,
+      "supporting_sources": [
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[supplier_master_terms.pdf, page 1, part 1] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 1\n1. Approved Supplier Directory and Commercial Terms\nSUP-01 Nordic Marine Spares AS (Rotterdam): Payment terms Net 3",
+        "[spares_catalogue.csv, rows 11-15] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 11: part_id: SP-1011 | part_na",
+        "[spares_catalogue.csv, rows 6-10] [spares_catalogue.csv] Columns: part_id, part_name, category, vessel_system, compatible_engine, unit_price_usd, stock_qty, reorder_level, lead_time_days, supplier_id, warehouse_location\nRow 6: part_id: SP-1006 | part_nam"
+      ],
+      "gap_reason": "",
+      "recommendation": "No specific missing detail, but the evidence provides relevant information on approved supplier directory and commercial terms."
+    },
+    {
+      "topic_or_claim": "emergency_V_stop_ordering_thresholds",
+      "status": "supported",
+      "evidence_score": 0.5401,
+      "supporting_sources": [
+        "emergency_procurement_sop.pdf",
+        "supplier_master_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "evidence_snippets": [
+        "[emergency_procurement_sop.pdf, page 1, part 1] Nautilus Fleet Procurement - Emergency V-Stop Procurement SOP\nDocument: emergency_procurement_sop.pdf | Page 1\n1. V-Stop (Vessel-Immobilized) Approval Thresholds\nWhen a critical spare falls below reorder level or causes ",
+        "[emergency_procurement_sop.pdf, page 2, part 1] Nautilus Fleet Procurement - Emergency V-Stop Procurement SOP\nDocument: emergency_procurement_sop.pdf | Page 2\n2. Expedited Air-Freight Surcharge and Customs Compliance\nV-Stop air-freight orders incur an expedited handli",
+        "[supplier_master_terms.pdf, page 2] Nautilus Fleet Procurement - Approved Supplier Master Terms\nDocument: supplier_master_terms.pdf | Page 2\n2. Non-Conforming Goods and Warranty Claims\nInspecting engineers must report visible transit damage or wrong part n"
+      ],
+      "gap_reason": "",
+      "recommendation": "No action required as the evidence supports the topic."
+    }
+  ],
+  "blocking_gaps": [],
+  "warnings": [],
+  "recommended_scope_adjustments": []
+}
