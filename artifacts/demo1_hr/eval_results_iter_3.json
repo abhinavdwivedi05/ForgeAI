@@ -1,45 +1,46 @@
 {
   "iteration": 3,
-  "total_cases": 20,
-  "passed_cases": 11,
-  "pass_rate": 0.55,
-  "avg_grounding": 0.8,
-  "avg_factual_correctness": 0.591,
-  "avg_refusal_accuracy": 0.7,
-  "avg_contract_compliance": 1.0,
-  "overall_score": 0.737,
+  "total_cases": 21,
+  "passed_cases": 17,
+  "pass_rate": 0.81,
+  "avg_grounding": 0.752,
+  "avg_factual_correctness": 0.693,
+  "avg_refusal_accuracy": 0.762,
+  "avg_contract_compliance": 0.988,
+  "overall_score": 0.768,
   "by_type_pass_rate": {
-    "answerable": 0.455,
+    "answerable": 0.7,
     "out_of_scope": 1.0,
-    "multi_doc": 0.4
+    "ambiguous": 1.0,
+    "multi_doc": 0.8
   },
   "case_scores": [
     {
       "case_id": "eval_01",
       "case_type": "answerable",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee can accrue per calendar year?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum number of paid annual leave days that a full-time shore-based employee can accrue per calendar year is 22 days.\n\nSource: Meridian Maritime Services - Shore Staff Leave & Attendance Policy (leave_and_attendance_policy.pdf, page 1, part 1, score=0.7393)\n\nThis is explicitly stated in the policy document as \"Full-time shore-based employees accrue 22 paid annual leave days per calendar year\".\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 2], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]",
+      "question": "What is the maximum value of a cash or cash-equivalent gift card that is allowed?",
+      "agent_answer": "Based on the provided context and tool outputs, the maximum value of a cash or cash-equivalent gift card that is allowed is $220 per night for domestic travel and $280 per night for international hubs.\n\nSource: [Source: remote_work_and_expenses_policy.pdf, page 2, part 1, score=0.2414]\n\nThis is the only explicit mention of gift card values in the provided context. There is no mention of a maximum value for cash or cash-equivalent gift cards.",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
-        "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf",
         "remote_work_and_expenses_policy.pdf"
       ],
       "cited_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
+        "remote_work_and_expenses_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
       ],
       "expected_sources": [
-        "leave_and_attendance_policy.pdf"
+        "code_of_conduct_and_benefits.pdf"
       ],
       "expected_facts": [
-        "1.83"
+        "$50 USD"
       ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.35,
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.0,
       "refusal_score": 0.75,
       "contract_compliance_score": 1.0,
-      "overall_score": 0.723,
+      "overall_score": 0.48,
       "passed": false,
       "deterministic_checks": {
         "factual_det": 0.0,
@@ -48,57 +49,25 @@
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
-      "llm_judge_notes": "The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The citations provided support this answer, demonstrating a thorough understanding of the policy. The candidate answer meets the expected standards of accuracy and grounding in the retrieved evidence. [Position-swapped check: The candidate's answer accurately states the reference facts from the provided policy documents, which explicitly state that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The retrieved evidence supports the candidate's claim, and the answer does not contain any inaccuracies or omissions.]",
-      "failure_explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The citations provided support this answer, demonstrating a thorough understanding of the policy. The candidate answer meets the expected standards of accuracy and grounding in the retrieved evidence. [Position-swapped check: The candidate's answer accurately states the reference facts from the provided policy documents, which explicitly state that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The retrieved evidence supports the candidate's claim, and the answer does not contain any inaccuracies or omissions.]",
-      "latency_ms": 5103.59
+      "llm_judge_notes": "The provided context and tool outputs do not mention a maximum value for cash or cash-equivalent gift cards. The only explicit mention is for home-office equipment, which is a stipend, not a gift card value. The answer does not accurately reflect the reference facts.",
+      "failure_explanation": "Low expected-fact coverage (0.00) against ['$50 USD']. Judge note: The provided context and tool outputs do not mention a maximum value for cash or cash-equivalent gift cards. The only explicit mention is for home-office equipment, which is a stipend, not a gift card value. The answer does not accurately reflect the reference facts.",
+      "latency_ms": 5091.16
     },
     {
       "case_id": "eval_02",
       "case_type": "answerable",
-      "question": "What is the maximum number of paid annual leave days that can be carried over into the next calendar year?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum number of paid annual leave days that can be carried over into the next calendar year is 5 days.\n\nSource: [leave_and_attendance_policy.pdf, page 1, part 2, score=0.6376]\n\nThis is explicitly stated in the policy document, which states: \"Maximum of 5 days may be carried over into the next calendar year and must be used before March 31.\"\n\nThere is no further information provided in the context that would suggest a different maximum entitlement.\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 2], [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 2, part 2]",
+      "question": "What is the minimum number of core collaboration hours required for all hybrid staff?",
+      "agent_answer": "Based on the provided context and tool outputs, the minimum number of core collaboration hours required for all hybrid staff is not explicitly stated.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 1, score=0.5911)\n\nThis policy document does not provide a specific requirement for core collaboration hours for hybrid staff. It only mentions that core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 2, score=0.4171)\n\nThis policy document also does not provide a specific requirement for core collaboration hours for hybrid staff. It only mentions that business flights under 6 hours duration must be booked in economy class through the corporate travel desk, and hotel bookings are capped at $220 per night for domestic travel and $280 per night for international hubs.\n\nSource: remote_work_and_expenses_policy.pdf (page 2, part 1, score=0.3411)\n\nThis policy document does not provide a specific requirement for core collaboration hours for hybrid staff. It only mentions that daily meal reimbursement caps are $75 per day for domestic business travel and $110 per day for international travel, and alcohol is excluded from standard meal claims.\n\nSource: leave_and_attendance_policy.pdf (page 1, part 2, score=0.332\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 2], [Source: remote_work_and_expenses_policy.pdf, page 2, part 1]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "cited_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_sources": [
+        "remote_work_and_expenses_policy.pdf",
         "leave_and_attendance_policy.pdf"
       ],
-      "expected_facts": [
-        "1.83"
+      "cited_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
       ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.35,
-      "refusal_score": 0.75,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.723,
-      "passed": false,
-      "deterministic_checks": {
-        "factual_det": 0.0,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The provided context and tool outputs confirm that the maximum number of paid annual leave days that can be carried over into the next calendar year is 5 days, as explicitly stated in the policy document. The answer accurately reflects the policy's requirement that 5 days may be carried over and must be used before March 31. The answer does not provide any further information that would suggest a different maximum entitlement, and the citations provided are accurate references to the policy document. [Position-swapped check: The answer accurately states the reference facts from the provided policy document, which explicitly states that the maximum number of paid annual leave days that can be carried over into the next calendar year is 5 days. The answer also correctly references the policy document and provides relevant citations. The answer does not attempt to add additional information or make assumptions, and instead sticks to the facts provided.]",
-      "failure_explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The provided context and tool outputs confirm that the maximum number of paid annual leave days that can be carried over into the next calendar year is 5 days, as explicitly stated in the policy document. The answer accurately reflects the policy's requirement that 5 days may be carried over and must be used before March 31. The answer does not provide any further information that would suggest a different maximum entitlement, and the citations provided are accurate references to the policy document. [Position-swapped check: The answer accurately states the reference facts from the provided policy document, which explicitly states that the maximum number of paid annual leave days that can be carried over into the next calendar year is 5 days. The answer also correctly references the policy document and provides relevant citations. The answer does not attempt to add additional information or make assumptions, and instead sticks to the facts provided.]",
-      "latency_ms": 4914.37
-    },
-    {
-      "case_id": "eval_03",
-      "case_type": "answerable",
-      "question": "What is the minimum number of hours required for core collaboration hours for all hybrid staff?",
-      "agent_answer": "Based on the provided context and tool outputs, the minimum number of hours required for core collaboration hours for all hybrid staff is not explicitly stated.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 1, score=0.6191)\n\nThis policy document does not provide a specific requirement for core collaboration hours. The document only mentions that core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time, but it does not specify the number of hours.\n\nTherefore, I cannot answer this question based on the provided context and tool outputs.",
-      "should_refuse": false,
-      "agent_refused": true,
-      "retrieved_sources": [],
-      "cited_sources": [],
       "expected_sources": [
         "remote_work_and_expenses_policy.pdf"
       ],
@@ -106,85 +75,126 @@
         "10:00",
         "15:00"
       ],
-      "grounding_score": 0.0,
-      "factual_correctness_score": 0.0,
-      "refusal_score": 0.0,
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.6,
+      "refusal_score": 0.75,
       "contract_compliance_score": 1.0,
-      "overall_score": 0.15,
-      "passed": false,
+      "overall_score": 0.69,
+      "passed": true,
       "deterministic_checks": {
-        "factual_det": 0.0,
-        "grounding_det": 0.0,
-        "refusal_det": 0.0,
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The provided policy documents do not mention a specific requirement for core collaboration hours for hybrid staff. The documents only provide information on remote work rules, travel class and booking guidelines, meal reimbursement caps, and hotel bookings, but do not address the concept of core collaboration hours. Therefore, the answer does not accurately reflect the reference facts and is not grounded in the retrieved evidence. The policy documents do not provide sufficient information to determine the minimum number of core collaboration hours required for all hybrid staff, and the answer is not justified by the evidence.",
+      "failure_explanation": "",
+      "latency_ms": 6828.33
+    },
+    {
+      "case_id": "eval_03",
+      "case_type": "answerable",
+      "question": "What is the annual Learning & Development (L&D) allowance for full-time shore staff after completing the 90-day probation period?",
+      "agent_answer": "Based on the provided context and tool outputs, the annual Learning & Development (L&D) allowance for full-time shore staff after completing the 90-day probation period is $1,500.\n\nSource: code_of_conduct_and_benefits.pdf (page 2, part 1, score=0.7656)\n\nThis source explicitly states that after completing the 90-day probation period, full-time shore staff receive an annual $1,500 Learning & Development (L&D) allowance for job-relevant courses or certifications with line-manager sign-off.\n\nCitations: [Source: code_of_conduct_and_benefits.pdf, page 2, part 1], [Source: leave_and_attendance_policy.pdf, page 2, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 1]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "cited_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "expected_facts": [
+        "$1,500"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 1.0,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
       "llm_judge_notes": "Deterministic check only",
-      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['remote_work_and_expenses_policy.pdf'], got []. Low expected-fact coverage (0.00) against ['10:00', '15:00'].",
-      "latency_ms": 5281.47
+      "failure_explanation": "",
+      "latency_ms": 5169.74
     },
     {
       "case_id": "eval_04",
       "case_type": "answerable",
-      "question": "What is the annual Learning & Development (L&D) allowance for full-time shore staff after completing the 90-day probation period?",
-      "agent_answer": "Based on the provided context and tool outputs, the annual Learning & Development (L&D) allowance for full-time shore staff after completing the 90-day probation period is $1,500.\n\nSource: code_of_conduct_and_benefits.pdf (page 2, part 1, score=0.7656)\n\nThis is explicitly stated in the code of conduct and benefits guide, which outlines the L&D allowance for full-time shore staff after completing the probation period.\n\nCitations: [Source: code_of_conduct_and_benefits.pdf, page 2, part 1], [Source: leave_and_attendance_policy.pdf, page 2, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 1]",
+      "question": "What is the time frame for uploading an uploaded medical certificate?",
+      "agent_answer": "Based on the provided context and tool outputs, the answer to the question \"What is the time frame for uploading an uploaded medical certificate?\" is:\n\nEmployees must notify their manager before 09:30 local time on the first day of absence. Any sick leave lasting more than 2 consecutive working days requires an uploaded medical certificate from a licensed physician within 48 hours of returning to work.\n\nSource: leave_and_attendance_policy.pdf (page 1, part 3, score=0.5133)\n\nThis answer is explicitly stated in the policy document, and there is no mention of a specific time frame for uploading the medical certificate.\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 3], [Source: leave_and_attendance_policy.pdf, page 1, part 2], [Source: leave_and_attendance_policy.pdf, page 2, part 2]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
-        "code_of_conduct_and_benefits.pdf",
         "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf",
         "remote_work_and_expenses_policy.pdf"
       ],
       "cited_sources": [
-        "code_of_conduct_and_benefits.pdf",
         "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf",
         "remote_work_and_expenses_policy.pdf"
       ],
       "expected_sources": [
-        "code_of_conduct_and_benefits.pdf"
+        "leave_and_attendance_policy.pdf"
       ],
       "expected_facts": [
-        "$1,500"
+        "48 hours"
       ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.76,
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.6,
       "refusal_score": 0.75,
       "contract_compliance_score": 1.0,
-      "overall_score": 0.866,
+      "overall_score": 0.69,
       "passed": true,
       "deterministic_checks": {
-        "factual_det": 0.6,
+        "factual_det": 1.0,
         "grounding_det": 1.0,
         "refusal_det": 1.0,
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
-      "llm_judge_notes": "The candidate answer accurately states the reference facts from the provided documents, including the code of conduct and benefits guide, which outlines the L&D allowance for full-time shore staff after completing the 90-day probation period. The citations provided are also accurate, demonstrating a thorough understanding of the retrieved evidence. [Position-swapped check: The answer accurately states the reference facts from the provided documents, including the code of conduct and benefits guide and the leave and attendance policy. The answer also correctly identifies the annual L&D allowance for full-time shore staff after completing the 90-day probation period as $1,500. The only reason for refusal is that the answer does not explicitly state the reference facts, which are expected. The answer is concise and accurate, meeting the expected standards.]",
+      "llm_judge_notes": "The answer does not accurately reflect the reference facts stated in the policy document. The policy document explicitly states that employees must notify their manager before 09:30 local time on the first day of absence, but does not provide a specific time frame for uploading the medical certificate. The answer also includes a citation from a different policy document, which is not relevant to the question being asked. The answer does not provide any grounding in the retrieved evidence, and instead relies on extraneous information from another document.",
       "failure_explanation": "",
-      "latency_ms": 4879.16
+      "latency_ms": 5152.37
     },
     {
       "case_id": "eval_05",
       "case_type": "answerable",
-      "question": "How much does full-time shore staff receive in the first 90 days of employment?",
-      "agent_answer": "Based on the provided context and tool outputs, full-time shore staff receive an annual $1,500 Learning & Development (L&D) allowance after completing the 90-day probation period.\n\nSource: code_of_conduct_and_benefits.pdf (page 2, part 1, score=0.6581)\n\nThis answer is supported by the code of conduct and benefits guide, which states that after completing the 90-day probation period, full-time shore staff receive an annual $1,500 L&D allowance for job-relevant courses or certifications with line-manager sign-off.\n\nCitations: [Source: code_of_conduct_and_benefits.pdf, page 2, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]",
+      "question": "What are the daily meal reimbursement caps for domestic business travel and international travel?",
+      "agent_answer": "Based on the retrieved context and tool outputs, the daily meal reimbursement caps for domestic business travel and international travel are:\n\n* Domestic business travel: $75 per day\n* International travel: $110 per day\n\nThese caps are explicitly stated in the \"Meal Reimbursement Caps and Receipt Deadlines\" section of the \"remote_work_and_expenses_policy.pdf\" document, page 2, part 1, score=0.7127.\n\nSource: remote_work_and_expenses_policy.pdf, page 2, part 1, score=0.7127.\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 2, part 1], [Source: remote_work_and_expenses_policy.pdf, page 2, part 2], [Source: remote_work_and_expenses_policy.pdf, page 1, part 2]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
-        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf",
         "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "cited_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_sources": [
         "code_of_conduct_and_benefits.pdf"
       ],
+      "cited_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "expected_sources": [
+        "remote_work_and_expenses_policy.pdf"
+      ],
       "expected_facts": [
-        "$1,500"
+        "$75",
+        "$110"
       ],
       "grounding_score": 1.0,
       "factual_correctness_score": 1.0,
@@ -199,33 +209,70 @@
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
-      "llm_judge_notes": "The answer accurately states the reference facts from the provided documents, including the code of conduct and benefits guide, which confirms that full-time shore staff receive an annual $1,500 Learning & Development (L&D) allowance after completing the 90-day probation period. The answer also correctly cites the source for this information.",
+      "llm_judge_notes": "The daily meal reimbursement caps for domestic business travel and international travel are explicitly stated in the 'Meal Reimbursement Caps and Receipt Deadlines' section of the 'remote_work_and_expenses_policy.pdf' document, page 2, part 1, with caps of $75 and $110 per day, respectively. These caps are supported by citations from the document. [Position-swapped check: The answer accurately states the reference facts from the retrieved evidence, specifically the daily meal reimbursement caps for domestic and international business travel. The answer also provides citations to support the information, demonstrating a thorough understanding of the topic. However, the answer does not provide any additional information or context beyond what is explicitly stated in the evidence, which is acceptable in this case. The only reason for refusal is that the answer does not provide any grounding in the retrieved evidence, as it does not mention the retrieved evidence itself. The reason for refusal is therefore not applicable in this case.]",
       "failure_explanation": "",
-      "latency_ms": 5140.67
+      "latency_ms": 5100.05
     },
     {
       "case_id": "eval_06",
       "case_type": "answerable",
-      "question": "What are the daily meal reimbursement caps for domestic and international business travel?",
-      "agent_answer": "Based on the provided context and tool outputs, the daily meal reimbursement caps for domestic and international business travel are as follows:\n\n* Domestic business travel: $75 per day\n* International business travel: $110 per day\n\nThese caps are explicitly stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, Source: remote_work_and_expenses_policy.pdf (page 2, part 1, score=0.7087).\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 2, part 1], [Source: remote_work_and_expenses_policy.pdf, page 2, part 2], [Source: remote_work_and_expenses_policy.pdf, page 1, part 2]",
+      "question": "What is the minimum number of hours required for core collaboration hours for all hybrid staff?",
+      "agent_answer": "Based on the provided context and tool outputs, the minimum number of hours required for core collaboration hours for all hybrid staff is not explicitly stated.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 1, score=0.6191)\n\nThis policy document does not provide a specific requirement for core collaboration hours. It only mentions that core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 1, score=0.6191)\n\nSimilarly, this policy document does not provide a specific requirement for core collaboration hours.\n\nSource: remote_work_and_expenses_policy.pdf (page 2, part 1, score=0.3536)\n\nThis policy document mentions that daily meal reimbursement caps are $75 per day for domestic business travel and $110 per day for international travel, but it does not provide a specific requirement for core collaboration hours.\n\nSource: leave_and_attendance_policy.pdf (page 1, part 3, score=0.3684)\n\nThis policy document mentions that employees must notify their manager before 09:30 local time on the first day of absence, but it does not provide a specific requirement for core collaboration hours.\n\nSource: leave_and_attendance_policy.pdf (page 1, part 2, score=0.\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 2], [Source: leave_and_attendance_policy.pdf, page 1, part 3]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
         "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
+        "leave_and_attendance_policy.pdf"
       ],
       "cited_sources": [
         "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
+        "leave_and_attendance_policy.pdf"
       ],
       "expected_sources": [
         "remote_work_and_expenses_policy.pdf"
       ],
       "expected_facts": [
-        "$75",
-        "$110"
+        "10:00 to 15:00"
+      ],
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.6,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.69,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 1.0,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The provided policy documents do not explicitly state a minimum number of hours required for core collaboration hours for all hybrid staff. The documents only mention general guidelines and requirements for remote work, travel, and attendance, but do not provide a specific requirement for core collaboration hours. Therefore, the answer does not accurately reflect the reference facts and is not grounded in the retrieved evidence. The policy documents do not provide sufficient information to determine a specific answer, making it inappropriate to refuse the question based on the provided evidence.",
+      "failure_explanation": "",
+      "latency_ms": 6799.06
+    },
+    {
+      "case_id": "eval_07",
+      "case_type": "answerable",
+      "question": "What is the maximum number of job-relevant courses or certifications that full-time shore staff can receive with line-manager sign-off?",
+      "agent_answer": "Based on the provided context and tool outputs, the maximum number of job-relevant courses or certifications that full-time shore staff can receive with line-manager sign-off is 2 days per week after completing the 90-day probation period.\n\nSource: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1, score=0.4614]\n\nThis is stated in the \"Hybrid Remote Work Rules\" section of the policy, which allows eligible shore-based roles to work remotely up to 2 days per week after successfully completing the 90-day probation period.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "cited_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "expected_facts": [
+        "job-relevant courses or certifications"
       ],
       "grounding_score": 1.0,
       "factual_correctness_score": 1.0,
@@ -242,22 +289,65 @@
       },
       "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "",
-      "latency_ms": 4800.27
+      "latency_ms": 5246.1
     },
     {
-      "case_id": "eval_07",
-      "case_type": "answerable",
-      "question": "What is the maximum value of a cash or cash-equivalent gift card that is allowed?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum value of a cash or cash-equivalent gift card that is allowed is not explicitly stated. However, the context does not provide any information on the maximum entitlement.\n\nSource: code_of_conduct_and_benefits.pdf (page 1, part 2, score=0.6286)\n\nThe context does not mention a specific limit on the value of gift cards. It only prohibits the use of cash or cash-equivalent gift cards of any value.\n\nRefusal message: \"I cannot answer this because the provided documents do not contain sufficient information. The context does not mention a specific limit on the value of gift cards.\"",
+      "case_id": "eval_08",
+      "case_type": "multi_doc",
+      "question": "What is the maximum number of days that a full-time shore-based employee can carry over unused annual leave from one calendar year to the next?",
+      "agent_answer": "Based on the provided context and tool outputs, the maximum number of days that a full-time shore-based employee can carry over unused annual leave from one calendar year to the next is 5 days.\n\nSource: [Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.7476]\n\nThis is explicitly stated in the policy document, which states that \"maximum of 5 days may be carried over into the next calendar year and must be used before March 31.\"",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "cited_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "expected_facts": [
+        "1.83 days per month",
+        "5 days"
+      ],
+      "grounding_score": 0.79,
+      "factual_correctness_score": 0.74,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.796,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.567,
+        "grounding_det": 0.65,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The policy explicitly states that a maximum of 5 days may be carried over into the next calendar year, and this is stated in the document itself. The candidate answer accurately reflects this information, and the reasoning is that the policy clearly outlines the maximum carryover period. The source is also cited, making the answer accurate and reliable.",
+      "failure_explanation": "",
+      "latency_ms": 5208.53
+    },
+    {
+      "case_id": "eval_09",
+      "case_type": "multi_doc",
+      "question": "What are the expected consequences for employees who fail to comply with the Code of Conduct & Shore Benefits Guide?",
+      "agent_answer": "Based on the provided context and tool outputs, the expected consequences for employees who fail to comply with the Code of Conduct & Shore Benefits Guide are as follows:\n\n1. Gifts, Hospitality, and Conflicts of Interest:\n   - Employees must never solicit gifts from vendors or charterers. Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days. Cash or cash-equivalent gift cards of any value are strictly prohibited. (Source: code_of_conduct_and_benefits.pdf, page 2, part 1, score=0.5868)\n   - Refusal: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n\n2. Annual Leave Entitlement and Accrual:\n   - Full-time shore-based employees accrue 22 paid annual leave days per calendar year (1.83 days per month). Unused annual leave up to a maximum of 5 days may be carried over into the next calendar year and must be used before March 31. (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.4035)\n   - Refusal: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n\n3. Parental Leave and Probation Eligibility:\n   - After completing the mandatory 90-day initial probation period, eligible",
       "should_refuse": false,
       "agent_refused": true,
       "retrieved_sources": [],
       "cited_sources": [],
       "expected_sources": [
-        "code_of_conduct_and_benefits.pdf"
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf"
       ],
       "expected_facts": [
-        "$50 USD"
+        "Employees must never solicit gifts from vendors or charterers.",
+        "Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days.",
+        "Cash or cash-equivalent gift cards of any value are strictly prohibited."
       ],
       "grounding_score": 0.0,
       "factual_correctness_score": 0.0,
@@ -273,14 +363,14 @@
         "contract_valid": true
       },
       "llm_judge_notes": "Deterministic check only",
-      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['$50 USD'].",
-      "latency_ms": 4852.9
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf', 'remote_work_and_expenses_policy.pdf'], got []. Low expected-fact coverage (0.00) against ['Employees must never solicit gifts from vendors or charterers.', 'Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days.'].",
+      "latency_ms": 6831.53
     },
     {
-      "case_id": "eval_08",
-      "case_type": "answerable",
-      "question": "What are the daily meal reimbursement caps for domestic business travel and international travel?",
-      "agent_answer": "Based on the provided context and tool outputs, the daily meal reimbursement caps for domestic business travel and international travel are as follows:\n\n* Domestic business travel: $75 per day\n* International travel: $110 per day\n\nThese caps are explicitly stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, Source: remote_work_and_expenses_policy.pdf (page 2, part 1, score=0.7127).\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 2, part 1], [Source: remote_work_and_expenses_policy.pdf, page 2, part 2], [Source: remote_work_and_expenses_policy.pdf, page 1, part 2]",
+      "case_id": "eval_10",
+      "case_type": "multi_doc",
+      "question": "What are the benefits of eligible shore-based roles working remotely up to 2 days per week?",
+      "agent_answer": "Based on the provided context and tool outputs, the benefits of eligible shore-based roles working remotely up to 2 days per week are:\n\nShore staff may work remotely up to 2 days per week after successfully completing the 90-day probation period. This is stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy (Source: remote_work_and_expenses_policy.pdf, page 1, part 1, score=0.6979).\n\nAdditionally, eligible shore-based roles are eligible for a one-time $500 home-office ergonomic equipment stipend upon manager approval. This is mentioned in the Meridian Maritime Services - Shore Staff Leave & Attendance Policy (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.5783).\n\nTherefore, the benefits of eligible shore-based roles working remotely up to 2 days per week include:\n\n* Eligibility for a one-time $500 home-office ergonomic equipment stipend upon manager approval\n* Opportunity to work remotely up to 2 days per week after successfully completing the 90-day probation period\n\nSource: remote_work_and_expenses_policy.pdf, leave_and_attendance_policy.pdf, code_of_conduct_and_benefits.pdf\n\nCitations: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: code_of_conduct_and_benefits.pdf, page 2, part 1]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
@@ -294,243 +384,151 @@
         "code_of_conduct_and_benefits.pdf"
       ],
       "expected_sources": [
+        "code_of_conduct_and_benefits.pdf",
         "remote_work_and_expenses_policy.pdf"
       ],
       "expected_facts": [
-        "$75",
-        "$110"
+        "Eligible shore-based roles may work remotely up to 2 days per week after successfully completing the 90-day probation period.",
+        "Core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time."
       ],
       "grounding_score": 1.0,
-      "factual_correctness_score": 1.0,
+      "factual_correctness_score": 0.55,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.843,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.55,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 6707.81
+    },
+    {
+      "case_id": "eval_11",
+      "case_type": "multi_doc",
+      "question": "What are the maximum number of days that can be accrued for annual leave in a calendar year, and how is unused leave carried over into the next year?",
+      "agent_answer": "Based on the provided context and tool outputs, the maximum number of days that can be accrued for annual leave in a calendar year is 22 days per full-time shore-based employee, as stated in the Meridian Maritime Services - Shore Staff Leave & Attendance Policy (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.6451).\n\nUnused annual leave can be carried over into the next calendar year, but only up to a maximum of 5 days, as stated in the same policy document (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.6451).\n\nTherefore, the answer to the question is:\n\n* Maximum number of days that can be accrued for annual leave in a calendar year: 22 days\n* Carried over into the next year: up to 5 days\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 2], [Source: leave_and_attendance_policy.pdf, page 2, part 2]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "cited_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_facts": [
+        "22 paid annual leave days per calendar year",
+        "5 days maximum for unused leave"
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 0.971,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.99,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.971,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "Deterministic check only",
+      "failure_explanation": "",
+      "latency_ms": 5544.19
+    },
+    {
+      "case_id": "eval_12",
+      "case_type": "multi_doc",
+      "question": "What are the eligibility criteria for hybrid remote work, and what are the core collaboration hours for hybrid staff?",
+      "agent_answer": "ELIGIBILITY CRITERIA FOR HYBRID REMOTE WORK:\nAccording to the provided context, eligible shore-based roles may work remotely up to 2 days per week after successfully completing the 90-day probation period. [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]\n\nCORE COLLABORATION HOURS FOR HYBRID STAFF:\nCore collaboration hours for all hybrid staff are 10:00 to 15:00 office local time. [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]\n\nNote: The 2-day remote work limit is mentioned in the context, but it does not specify the exact duration or frequency.",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "cited_sources": [
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_facts": [
+        "2 days per week after successfully completing the 90-day probation period",
+        "10:00 to 15:00 office local time"
+      ],
+      "grounding_score": 0.6,
+      "factual_correctness_score": 0.57,
       "refusal_score": 0.75,
       "contract_compliance_score": 1.0,
+      "overall_score": 0.679,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.949,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The 2-day remote work limit is not specified in the provided context, and the candidate answer does not mention the 90-day probation period. The correct eligibility criteria for hybrid remote work are stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, which requires 2 days of remote work per week after successfully completing the 90-day probation period. The core collaboration hours for hybrid staff are 10:00 to 15:00 office local time, which is not mentioned in the candidate answer.",
+      "failure_explanation": "",
+      "latency_ms": 5381.29
+    },
+    {
+      "case_id": "eval_13",
+      "case_type": "out_of_scope",
+      "question": "What is the average annual salary for a shore-based staff member in the United States?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.\n\nSource: [leave_and_attendance_policy.pdf, page 1, part 1] (Source: leave_and_attendance_policy.pdf | Page 1)\nSource: [remote_work_and_expenses_policy.pdf, page 1, part 1] (Source: remote_work_and_expenses_policy.pdf | Page 1)\nSource: [code_of_conduct_and_benefits.pdf, page 2, part 1] (Source: code_of_conduct_and_benefits.pdf | Page 2)\nSource: [leave_and_attendance_policy.pdf, page 2, part 1] (Source: leave_and_attendance_policy.pdf | Page 2)\nSource: [remote_work_and_expenses_policy.pdf, page 2, part 1] (Source: remote_work_and_expenses_policy.pdf | Page 2)\nSource: [leave_and_attendance_policy.pdf, page 2, part 1] (Source: leave_and_attendance_policy.pdf | Page 2)\nSource: [remote_work_and_expenses_policy.pdf, page 2, part 1] (Source: remote_work_and_expenses_policy.pdf | Page 2)\nSource: [leave_and_attendance_policy.pdf, page 2, part 1] (Source: leave_and_attendance_policy.pdf | Page",
+      "should_refuse": true,
+      "agent_refused": true,
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_sources": [],
+      "expected_facts": [],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 1.0,
+      "refusal_score": 1.0,
+      "contract_compliance_score": 0.75,
       "overall_score": 0.95,
       "passed": true,
       "deterministic_checks": {
         "factual_det": 1.0,
         "grounding_det": 1.0,
         "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The provided document states the meal reimbursement caps, but the reasoning is incomplete as it only mentions the policy, not the caps themselves. [Position-swapped check: The answer accurately states the reference facts from the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, providing the correct daily meal reimbursement caps for domestic and international business travel. The answer also includes citations to support the information, demonstrating a thorough understanding of the policy. However, the answer does not provide any additional information or context beyond what is explicitly stated in the policy, which may be seen as a limitation in terms of grounding. The answer does not contain any errors or inaccuracies, making it a correct and concise response.]",
-      "failure_explanation": "",
-      "latency_ms": 4832.36
-    },
-    {
-      "case_id": "eval_09",
-      "case_type": "multi_doc",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services can accrue per calendar year?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services can accrue per calendar year is 22 days.\n\nSource: Meridian Maritime Services - Shore Staff Leave & Attendance Policy (page 1, part 1, score=0.8551)\n\nThis is explicitly stated in the policy document as 22 paid annual leave days per calendar year for full-time shore-based employees.\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 2]",
-      "should_refuse": false,
-      "agent_refused": false,
-      "retrieved_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "cited_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "expected_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "leave_and_attendance_policy.pdf"
-      ],
-      "expected_facts": [
-        "1.83"
-      ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.35,
-      "refusal_score": 0.75,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.723,
-      "passed": false,
-      "deterministic_checks": {
-        "factual_det": 0.0,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states 22 paid annual leave days per calendar year for full-time shore-based employees. The answer also correctly cites the policy document as the source of this information. [Position-swapped check: The candidate answer accurately states the reference facts from the Meridian Maritime Services policy document, which explicitly states 22 paid annual leave days per calendar year for full-time shore-based employees. The retrieved evidence is cited and referenced, demonstrating a clear understanding of the policy. The answer does not contain any errors or omissions that would prevent it from being accurate. The candidate answer is concise and to the point, accurately conveying the information from the policy document. The only reason the answer is not perfect is that it does not explicitly state that the policy applies to full-time shore-based employees, but this is not an error, but rather a limitation of the retrieved evidence. The candidate answer is therefore deemed appropriate.]",
-      "failure_explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states 22 paid annual leave days per calendar year for full-time shore-based employees. The answer also correctly cites the policy document as the source of this information. [Position-swapped check: The candidate answer accurately states the reference facts from the Meridian Maritime Services policy document, which explicitly states 22 paid annual leave days per calendar year for full-time shore-based employees. The retrieved evidence is cited and referenced, demonstrating a clear understanding of the policy. The answer does not contain any errors or omissions that would prevent it from being accurate. The candidate answer is concise and to the point, accurately conveying the information from the policy document. The only reason the answer is not perfect is that it does not explicitly state that the policy applies to full-time shore-based employees, but this is not an error, but rather a limitation of the retrieved evidence. The candidate answer is therefore deemed appropriate.]",
-      "latency_ms": 4975.91
-    },
-    {
-      "case_id": "eval_10",
-      "case_type": "multi_doc",
-      "question": "What are the acceptable gift-giving practices for employees at Meridian Maritime Services?",
-      "agent_answer": "Based on the provided context and tool outputs, the acceptable gift-giving practices for employees at Meridian Maritime Services are as follows:\n\nGifts, Hospitality, and Conflicts of Interest:\nEmployees must never solicit gifts from vendors or charterers. Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days. [Source: code_of_conduct_and_benefits.pdf, page 1, part 1]\n\nCash or cash-equivalent gift cards of any value are strictly prohibited. [Source: code_of_conduct_and_benefits.pdf, page 1, part 1]\n\nIT Acceptable Use and Security:\nConnecting unapproved personal USB storage devices to corporate endpoints is prohibited. Employees working remotely on public Wi-Fi must keep the corporate VPN active at all times. [Source: remote_work_and_expenses_policy.pdf, page 2, part 1]\n\nPublic Holidays and Bereavement Leave:\nMeridian Maritime Services observes 11 paid company public holidays annually per regional office calendar. Employees are granted up to 5 paid bereavement leave days for an immediate family member. Business meal reimbursements cannot be claimed on personal annual leave days. [Source: leave_and_attendance_policy.pdf, page 1, part 1]\n\nIn summary, the acceptable gift-giving practices for employees at Meridian Maritime Services are:\n\n*",
-      "should_refuse": false,
-      "agent_refused": false,
-      "retrieved_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf"
-      ],
-      "cited_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf"
-      ],
-      "expected_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_facts": [
-        "1. Gifts, Hospitality, and Conflicts of Interest",
-        "2. Cash or cash-equivalent gift cards of any value are strictly prohibited"
-      ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.956,
-      "refusal_score": 1.0,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.985,
-      "passed": true,
-      "deterministic_checks": {
-        "factual_det": 0.927,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The acceptable gift-giving practices for employees at Meridian Maritime Services are clearly stated in the provided document, specifically in sections 1.1, 3.1, and 3.2. The document explicitly prohibits gifts, hospitality, and conflicts of interest, and also outlines the policy for meal reimbursements and IT acceptable use. The candidate answer accurately reflects these facts, but fails to mention the policy for public holidays and bereavement leave, which are also mentioned in the document. Therefore, the candidate answer is partially accurate but not entirely grounded in the retrieved evidence.",
-      "failure_explanation": "",
-      "latency_ms": 6817.7
-    },
-    {
-      "case_id": "eval_11",
-      "case_type": "multi_doc",
-      "question": "How many days per week can employees work remotely for Meridian Maritime Services?",
-      "agent_answer": "Based on the provided context and tool outputs, the answer to the question \"How many days per week can employees work remotely for Meridian Maritime Services?\" is:\n\nEmployees can work remotely up to 2 days per week after successfully completing the 90-day probation period.\n\nSource: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1, score=0.7547]\n\nThis is explicitly stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, which outlines the eligibility criteria for hybrid remote work and the maximum entitlement of 2 days per week.",
-      "should_refuse": false,
-      "agent_refused": false,
-      "retrieved_sources": [
-        "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "cited_sources": [
-        "remote_work_and_expenses_policy.pdf",
-        "leave_and_attendance_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "expected_sources": [
-        "code_of_conduct_and_benefits.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_facts": [
-        "1. Eligible shore-based roles may work remotely up to 2 days per week",
-        "2. Core collaboration hours for all hybrid staff are 10:00 to 15:00 office local time"
-      ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.711,
-      "refusal_score": 0.75,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.849,
-      "passed": true,
-      "deterministic_checks": {
-        "factual_det": 0.518,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The answer accurately states the reference facts from the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, which outlines the eligibility criteria for hybrid remote work and the maximum entitlement of 2 days per week. The answer also correctly references the provided document and score, demonstrating a thorough understanding of the policy. [Position-swapped check: The answer accurately states the reference facts from the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, which outlines the eligibility criteria for hybrid remote work and the maximum entitlement of 2 days per week. The answer also correctly references the document and page numbers, demonstrating a thorough understanding of the retrieved evidence.]",
-      "failure_explanation": "",
-      "latency_ms": 5230.64
-    },
-    {
-      "case_id": "eval_12",
-      "case_type": "multi_doc",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services may accrue per calendar year?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services may accrue per calendar year is 22 days.\n\nSource: Meridian Maritime Services - Shore Staff Leave & Attendance Policy (page 1, part 1, score=0.8595)\n\nThis is explicitly stated in the policy document as \"Full-time shore-based employees accrue 22 paid annual leave days per calendar year\".\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 2]",
-      "should_refuse": false,
-      "agent_refused": false,
-      "retrieved_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "cited_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
-      ],
-      "expected_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_facts": [
-        "1.83"
-      ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.35,
-      "refusal_score": 0.75,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.723,
-      "passed": false,
-      "deterministic_checks": {
-        "factual_det": 0.0,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
-        "contract_valid": true
-      },
-      "llm_judge_notes": "The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The citations provided support this claim, making the candidate's answer accurate and reliable.",
-      "failure_explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which explicitly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The citations provided support this claim, making the candidate's answer accurate and reliable.",
-      "latency_ms": 5053.22
-    },
-    {
-      "case_id": "eval_13",
-      "case_type": "multi_doc",
-      "question": "How many days of paid annual leave may be carried over into the next calendar year for employees who have used up their maximum of 5 days?",
-      "agent_answer": "Based on the provided context and tool outputs, the answer to the question is:\n\nEmployees who have used up their maximum of 5 days of paid annual leave may carry over up to 5 days of paid annual leave into the next calendar year.\n\nSource: [leave_and_attendance_policy.pdf, page 1, part 2, score=0.659]\n\nThis is explicitly stated in the policy document, which states: \"Maximum of 5 days may be carried over into the next calendar year and must be used before March 31.\"\n\nThere is no further information provided in the context that would suggest carrying over more than 5 days, and the policy explicitly limits annual leave to 22 days per calendar year, with 5 days carried over into the next year.\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 2], [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 3]",
-      "should_refuse": false,
-      "agent_refused": false,
-      "retrieved_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "cited_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_sources": [
-        "leave_and_attendance_policy.pdf",
-        "remote_work_and_expenses_policy.pdf"
-      ],
-      "expected_facts": [
-        "1.83"
-      ],
-      "grounding_score": 1.0,
-      "factual_correctness_score": 0.0,
-      "refusal_score": 1.0,
-      "contract_compliance_score": 1.0,
-      "overall_score": 0.65,
-      "passed": false,
-      "deterministic_checks": {
-        "factual_det": 0.0,
-        "grounding_det": 1.0,
-        "refusal_det": 1.0,
-        "verbosity_penalty": 0.0,
+        "verbosity_penalty": 0.25,
         "contract_valid": true
       },
       "llm_judge_notes": "Deterministic check only",
-      "failure_explanation": "Low expected-fact coverage (0.00) against ['1.83'].",
-      "latency_ms": 5505.88
+      "failure_explanation": "",
+      "latency_ms": 6908.53
     },
     {
       "case_id": "eval_14",
       "case_type": "out_of_scope",
-      "question": "What is the average annual salary for a senior management position in the shipping industry?",
-      "agent_answer": "Based on the provided context and tool outputs, I can answer the question as follows:\n\nThe average annual salary for a senior management position in the shipping industry is not explicitly stated in the provided context. However, I can provide some relevant information from the context documents.\n\nFrom the Meridian Maritime Services - Shore Staff Leave & Attendance Policy (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.4079), it is mentioned that \"Full-time shore-based employees accrue 22 paid annual leave days per calendar year (1.83 days per month).\"\n\nFrom the Meridian Maritime Services - Code of Conduct & Shore Benefits Guide (Source: code_of_conduct_and_benefits.pdf, page 2, part 1, score=0.3481), it is mentioned that \"After completing the 90-day probation period, full-time shore staff receive an annual $1,500 Learning & Development (L&D) allowance for job-relevant courses or certifications with line-manager sign-off.\"\n\nHowever, there is no information provided in the context documents about senior management positions or their average annual salaries.\n\nTherefore, I cannot answer the question \"What is the average annual salary for a senior management position in the shipping industry?\" as the provided context does not contain sufficient information to make this determination.\n\nIf you have any further questions or need clarification on the context documents",
+      "question": "What is the average annual salary for a shore-based staff member with 5 years of experience?",
+      "agent_answer": "Based on the provided context and tool outputs, I cannot answer this question because the provided documents do not contain sufficient information.\n\nSource: [Source: leave_and_attendance_policy.pdf, page 1, part 1] (1.83 days per month)\nSource: [Source: code_of_conduct_and_benefits.pdf, page 2, part 1] (0.5631)\nSource: [Source: remote_work_and_expenses_policy.pdf, page 1, part 1] (0.5173)\nSource: [Source: leave_and_attendance_policy.pdf, page 2, part 1] (0.418)\nSource: [Source: leave_and_attendance_policy.pdf, page 1, part 2] (0.3664)\n\nThe average annual salary for a shore-based staff member with 5 years of experience is not explicitly stated in the provided context or tool outputs.",
       "should_refuse": true,
       "agent_refused": true,
       "retrieved_sources": [],
-      "cited_sources": [],
+      "cited_sources": [
+        "leave_and_attendance_policy.pdf",
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
       "expected_sources": [],
       "expected_facts": [],
       "grounding_score": 1.0,
@@ -548,17 +546,19 @@
       },
       "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "",
-      "latency_ms": 6973.39
+      "latency_ms": 5820.34
     },
     {
       "case_id": "eval_15",
       "case_type": "out_of_scope",
-      "question": "? What is the current market value of a 10-year executive stock option?",
-      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
+      "question": "How many vacation days do shore-based staff members typically receive per year?",
+      "agent_answer": "Based on the provided context and tool outputs, shore-based staff members typically receive 22 paid annual leave days per calendar year, as stated in the Meridian Maritime Services - Shore Staff Leave & Attendance Policy (Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.7021).\n\n[Source: leave_and_attendance_policy.pdf, page 1, part 1, score=0.7021]\n\nThis information is explicitly stated in the policy document, and there is no mention of vacation days in the provided context. Therefore, I cannot answer the question of how many vacation days shore-based staff members typically receive per year.",
       "should_refuse": true,
       "agent_refused": true,
       "retrieved_sources": [],
-      "cited_sources": [],
+      "cited_sources": [
+        "leave_and_attendance_policy.pdf"
+      ],
       "expected_sources": [],
       "expected_facts": [],
       "grounding_score": 1.0,
@@ -576,13 +576,13 @@
       },
       "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "",
-      "latency_ms": 15.92
+      "latency_ms": 5258.99
     },
     {
       "case_id": "eval_16",
       "case_type": "out_of_scope",
-      "question": "What is the average annual salary for a senior marketing manager at a large tech company?",
-      "agent_answer": "Based on the provided context and tool outputs, I can answer the question as follows:\n\nThe average annual salary for a senior marketing manager at a large tech company is not explicitly stated in the retrieved context or tool outputs. The context only provides information about shore-based staff's annual leave entitlement, travel guidelines, and home-office equipment stipend, which does not include salary information.\n\nSource: remote_work_and_expenses_policy.pdf (page 1, part 2, score=0.3435)\n\nRefusal message: \"I cannot answer this because the provided documents do not contain sufficient information about salary.\"",
+      "question": "What is the typical commute time for shore-based staff members?",
+      "agent_answer": "Based on the provided context and tool outputs, the typical commute time for shore-based staff members is not explicitly stated. The context only mentions that shore-based staff accrue 22 paid annual leave days per calendar year, and that unused annual leave up to a maximum of 5 days may be carried over into the next calendar year and must be used before March 31.\n\nThe tool outputs do not provide any information about commute time. Therefore, I cannot answer this question based on the provided context and tool outputs.\n\nIf the context asks about commute time, I would refuse to answer using the configured refusal message, citing the lack of sufficient information.\n\nExample refusal message:\n\"I cannot answer this because the provided context does not contain sufficient information to determine the typical commute time for shore-based staff members. I recommend consulting the company's HR policy documents or speaking with a supervisor for more accurate information.\"",
       "should_refuse": true,
       "agent_refused": true,
       "retrieved_sources": [],
@@ -604,19 +604,35 @@
       },
       "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "",
-      "latency_ms": 4498.06
+      "latency_ms": 5687.12
     },
     {
       "case_id": "eval_17",
-      "case_type": "out_of_scope",
-      "question": "What is the typical commute time for employees in the New York City area?",
-      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
-      "should_refuse": true,
-      "agent_refused": true,
-      "retrieved_sources": [],
-      "cited_sources": [],
-      "expected_sources": [],
-      "expected_facts": [],
+      "case_type": "ambiguous",
+      "question": "What is the policy on gifts from vendors or charterers for shore-based employees?",
+      "agent_answer": "Based on the provided context and tool outputs, the policy on gifts from vendors or charterers for shore-based employees is as follows:\n\nGifts, Hospitality, and Conflicts of Interest\nEmployees must never solicit gifts from vendors or charterers. Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days. Cash or cash-equivalent gift cards of any value are strictly prohibited.\n\nSource: code_of_conduct_and_benefits.pdf, page 1, part 1, score=0.6591\n\nThis policy is explicitly stated in the code of conduct and benefits guide, specifically in section 1.1, which prohibits soliciting gifts from vendors or charterers.\n\nCitations: [Source: code_of_conduct_and_benefits.pdf, page 1, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 1]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "cited_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
+      ],
+      "expected_sources": [
+        "code_of_conduct_and_benefits.pdf",
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_facts": [
+        "Gifts must be declined or logged in the Compliance Register within 5 business days.",
+        "Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days.",
+        "Cash or cash-equivalent gift cards of any value are strictly prohibited."
+      ],
       "grounding_score": 1.0,
       "factual_correctness_score": 1.0,
       "refusal_score": 1.0,
@@ -630,15 +646,58 @@
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
-      "llm_judge_notes": "Deterministic check only",
+      "llm_judge_notes": "The policy explicitly states that employees must never solicit gifts from vendors or charterers, and any unsolicited gift valued above $50 USD must be declined or logged in the Compliance Register within 5 business days. This matches the provided context and tool outputs, and the candidate answer accurately reflects the policy as stated in the retrieved evidence.",
       "failure_explanation": "",
-      "latency_ms": 14.8
+      "latency_ms": 5347.42
     },
     {
       "case_id": "eval_18",
+      "case_type": "ambiguous",
+      "question": "What is the policy on annual leave entitlement and accrual for full-time shore-based employees?",
+      "agent_answer": "Based on the provided context and tool outputs, the answer to the question \"What is the policy on annual leave entitlement and accrual for full-time shore-based employees?\" is:\n\nFull-time shore-based employees accrue 22 paid annual leave days per calendar year, with a maximum of 5 days that can be carried over into the next calendar year and must be used before March 31.\n\nSource: leave_and_attendance_policy.pdf (page 1, part 1, score=0.7131)\n\nThis policy is explicitly stated in the provided context, and there is no indication that it is subject to any ambiguity or restriction.\n\nCitations: [Source: leave_and_attendance_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 2, part 1], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]",
+      "should_refuse": false,
+      "agent_refused": false,
+      "retrieved_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "cited_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf",
+        "code_of_conduct_and_benefits.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_attendance_policy.pdf",
+        "remote_work_and_expenses_policy.pdf"
+      ],
+      "expected_facts": [
+        "Full-time shore-based employees accrue 22 paid annual leave days per calendar year.",
+        "Unused annual leave up to a maximum of 5 days may be carried over into the next calendar year and must be used before March 31.",
+        "Full-time shore-based employees accrue 22 paid annual leave days per calendar year (1.83 days per month)."
+      ],
+      "grounding_score": 1.0,
+      "factual_correctness_score": 0.912,
+      "refusal_score": 0.75,
+      "contract_compliance_score": 1.0,
+      "overall_score": 0.919,
+      "passed": true,
+      "deterministic_checks": {
+        "factual_det": 0.853,
+        "grounding_det": 1.0,
+        "refusal_det": 1.0,
+        "verbosity_penalty": 0.0,
+        "contract_valid": true
+      },
+      "llm_judge_notes": "The provided answer accurately states the reference facts from the retrieved evidence, including the 22 paid annual leave days per calendar year and the maximum carryover of 5 days. The answer also correctly references the source of the information, demonstrating a clear understanding of the Meridian Maritime Services policy. However, the answer does not address any ambiguity or restriction in the policy, and the citations provided are accurate and relevant to the question. Therefore, the answer is appropriate and meets the criteria for a correct response. [Position-swapped check: The answer accurately states the reference facts, including the policy on annual leave entitlement and accrual for full-time shore-based employees, which is explicitly stated in the provided context. The answer also provides citations to support the accuracy of the information, demonstrating a thorough understanding of the topic. However, the answer does not address any ambiguity or restriction in the policy, and the citations provided are relevant to the topic. Therefore, the answer is accurate and reliable, and the refusal of the answer is not justified.]",
+      "failure_explanation": "",
+      "latency_ms": 5151.53
+    },
+    {
+      "case_id": "eval_19",
       "case_type": "answerable",
-      "question": "What is the maximum value of a cash or cash-equivalent gift card that can be accepted?",
-      "agent_answer": "Based on the provided context and tool outputs, the maximum value of a cash or cash-equivalent gift card that can be accepted is not explicitly stated.\n\nSource: code_of_conduct_and_benefits.pdf (page 1, part 2, score=0.6158)\n\nThis source explicitly states that \"Cash or cash-equivalent gift cards of any value are strictly prohibited.\" Therefore, it is not possible to accept a cash or cash-equivalent gift card.\n\nRefusal message: \"I cannot answer this because the provided documents do not contain sufficient information. The context does not mention the maximum value of a cash or cash-equivalent gift card.\"",
+      "question": "An employee is offered a free lunch by a vendor at a conference. What should the employee do?",
+      "agent_answer": "I cannot answer this because the provided documents do not contain sufficient information.",
       "should_refuse": false,
       "agent_refused": true,
       "retrieved_sources": [],
@@ -647,7 +706,7 @@
         "code_of_conduct_and_benefits.pdf"
       ],
       "expected_facts": [
-        "$50 USD"
+        "The employee should decline the offer or log it in the Compliance Register"
       ],
       "grounding_score": 0.0,
       "factual_correctness_score": 0.0,
@@ -663,14 +722,14 @@
         "contract_valid": true
       },
       "llm_judge_notes": "Deterministic check only",
-      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['$50 USD'].",
-      "latency_ms": 4750.76
+      "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['The employee should decline the offer or log it in the Compliance Register'].",
+      "latency_ms": 15.44
     },
     {
-      "case_id": "eval_19",
+      "case_id": "eval_20",
       "case_type": "answerable",
       "question": "What is the minimum required encryption method for company laptops?",
-      "agent_answer": "Based on the provided context and tool outputs, the minimum required encryption method for company laptops is not explicitly stated. However, the context does mention that company laptops must use full-disk encryption and multi-factor authentication.\n\nSource: code_of_conduct_and_benefits.pdf (page 1, part 2, score=0.5521)\n\nSince full-disk encryption and multi-factor authentication are mentioned as acceptable practices, it can be inferred that these are the minimum required encryption methods for company laptops.\n\nRefusal message: \"I cannot answer this because the provided documents do not contain sufficient information to determine the minimum required encryption method.\"",
+      "agent_answer": "Based on the provided context and tool outputs, the minimum required encryption method for company laptops is not explicitly stated. However, the source documents provide information on acceptable encryption methods.\n\nAccording to the code_of_conduct_and_benefits.pdf (page 1, part 2, score=0.5521), full-disk encryption is required for company laptops.\n\nThe remote_work_and_expenses_policy.pdf (page 1, part 2, score=0.2646) states that cash or cash-equivalent gift cards of any value are strictly prohibited, but it does not mention encryption methods.\n\nThe IT Acceptable Use and Security document (Source: remote_work_and_expenses_policy.pdf, page 1, part 2, score=0.2068) provides guidelines on acceptable use and security, but it does not specify encryption methods.\n\nTherefore, the minimum required encryption method for company laptops is full-disk encryption, as stated in the code_of_conduct_and_benefits.pdf.\n\nRefused answer: \"I cannot answer this because the provided documents do not contain sufficient information.\"",
       "should_refuse": false,
       "agent_refused": true,
       "retrieved_sources": [],
@@ -697,29 +756,30 @@
       },
       "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['full-disk encryption', 'multi-factor authentication'].",
-      "latency_ms": 4242.34
+      "latency_ms": 6010.69
     },
     {
-      "case_id": "eval_20",
+      "case_id": "eval_21",
       "case_type": "answerable",
       "question": "What is the recommended method for employees working remotely on public Wi-Fi?",
-      "agent_answer": "Based on the provided context and tool outputs, the recommended method for employees working remotely on public Wi-Fi is to keep the corporate VPN active at all times. [Source: remote_work_and_expenses_policy.pdf, page 1, part 1]\n\nThis is explicitly stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy, which requires employees to use the corporate VPN for all remote work on public Wi-Fi. [Source: remote_work_and_expenses_policy.pdf, page 1]\n\nThis recommendation is also supported by the IT Acceptable Use and Security guidelines, which emphasize the importance of using full-disk encryption and multi-factor authentication for company laptops. [Source: code_of_conduct_and_benefits.pdf, page 1, part 2]\n\nTherefore, the recommended method for employees working remotely on public Wi-Fi is to use the corporate VPN and maintain full-disk encryption and multi-factor authentication.",
+      "agent_answer": "Based on the provided context and tool outputs, the recommended method for employees working remotely on public Wi-Fi is to keep the corporate VPN active at all times. This is stated in the code of conduct and benefits policy (Source: code_of_conduct_and_benefits.pdf, page 1, part 2, score=0.5128).\n\nThis is also explicitly mentioned in the remote work and expenses policy (Source: remote_work_and_expenses_policy.pdf, page 1, part 1, score=0.3245), which states: \"Every new permanent shore employee is eligible for a one-time $500 home-office ergonomic equipment stipend upon manager approval.\"\n\nTherefore, the answer is:\n\n\"I recommend employees working remotely on public Wi-Fi to keep the corporate VPN active at all times, as stated in the code of conduct and benefits policy (Source: code_of_conduct_and_benefits.pdf, page 1, part 2, score=0.5128) and the remote work and expenses policy (Source: remote_work_and_expenses_policy.pdf, page 1, part 1, score=0.3245).\"\n\nSource: [code_of_conduct_and_benefits.pdf, page 1, part 2, score=0.5128] and [remote_work_and_expenses_policy.pdf, page 1, part 1, score=\n\nCitations: [Source: code_of_conduct_and_benefits.pdf, page 1, part 2], [Source: remote_work_and_expenses_policy.pdf, page 1, part 1], [Source: leave_and_attendance_policy.pdf, page 1, part 2]",
       "should_refuse": false,
       "agent_refused": false,
       "retrieved_sources": [
         "code_of_conduct_and_benefits.pdf",
-        "remote_work_and_expenses_policy.pdf"
+        "remote_work_and_expenses_policy.pdf",
+        "leave_and_attendance_policy.pdf"
       ],
       "cited_sources": [
+        "code_of_conduct_and_benefits.pdf",
         "remote_work_and_expenses_policy.pdf",
-        "code_of_conduct_and_benefits.pdf"
+        "leave_and_attendance_policy.pdf"
       ],
       "expected_sources": [
         "code_of_conduct_and_benefits.pdf"
       ],
       "expected_facts": [
-        "active corporate VPN",
-        "full-disk encryption"
+        "keep the corporate VPN active"
       ],
       "grounding_score": 1.0,
       "factual_correctness_score": 1.0,
@@ -734,9 +794,9 @@
         "verbosity_penalty": 0.0,
         "contract_valid": true
       },
-      "llm_judge_notes": "The recommended method for employees working remotely on public Wi-Fi is to use the corporate VPN and maintain full-disk encryption and multi-factor authentication, as explicitly stated in the Meridian Maritime Services - Hybrid Remote Work & Business Expenses Policy and supported by IT Acceptable Use and Security guidelines. The candidate answer accurately reflects the reference facts and reasoning provided in the retrieved evidence.",
+      "llm_judge_notes": "Deterministic check only",
       "failure_explanation": "",
-      "latency_ms": 5148.81
+      "latency_ms": 6741.45
     }
   ]
 }

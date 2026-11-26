@@ -1,66 +1,70 @@
 [
   {
     "iteration": 0,
-    "passed": 12,
-    "total": 20,
-    "pass_rate": 0.6,
-    "overall_score": 0.76,
-    "avg_grounding": 0.83,
-    "avg_factual_correctness": 0.616,
-    "avg_refusal_accuracy": 0.725,
+    "passed": 15,
+    "total": 21,
+    "pass_rate": 0.714,
+    "overall_score": 0.683,
+    "avg_grounding": 0.647,
+    "avg_factual_correctness": 0.586,
+    "avg_refusal_accuracy": 0.655,
     "avg_contract_compliance": 1.0,
     "by_type_pass_rate": {
-      "answerable": 0.545,
-      "out_of_scope": 1.0,
-      "multi_doc": 0.4
+      "answerable": 0.5,
+      "out_of_scope": 0.75,
+      "ambiguous": 1.0,
+      "multi_doc": 1.0
     }
   },
   {
     "iteration": 1,
-    "passed": 13,
-    "total": 20,
-    "pass_rate": 0.65,
-    "overall_score": 0.785,
-    "avg_grounding": 0.85,
-    "avg_factual_correctness": 0.656,
-    "avg_refusal_accuracy": 0.75,
+    "passed": 14,
+    "total": 21,
+    "pass_rate": 0.667,
+    "overall_score": 0.685,
+    "avg_grounding": 0.666,
+    "avg_factual_correctness": 0.583,
+    "avg_refusal_accuracy": 0.643,
     "avg_contract_compliance": 1.0,
     "by_type_pass_rate": {
-      "answerable": 0.636,
-      "out_of_scope": 1.0,
-      "multi_doc": 0.4
+      "answerable": 0.4,
+      "out_of_scope": 0.75,
+      "ambiguous": 1.0,
+      "multi_doc": 1.0
     }
   },
   {
     "iteration": 2,
-    "passed": 11,
-    "total": 20,
-    "pass_rate": 0.55,
-    "overall_score": 0.769,
-    "avg_grounding": 0.86,
-    "avg_factual_correctness": 0.616,
-    "avg_refusal_accuracy": 0.713,
+    "passed": 13,
+    "total": 21,
+    "pass_rate": 0.619,
+    "overall_score": 0.668,
+    "avg_grounding": 0.638,
+    "avg_factual_correctness": 0.574,
+    "avg_refusal_accuracy": 0.619,
     "avg_contract_compliance": 1.0,
     "by_type_pass_rate": {
-      "answerable": 0.545,
+      "answerable": 0.4,
       "out_of_scope": 0.75,
-      "multi_doc": 0.4
+      "ambiguous": 0.5,
+      "multi_doc": 1.0
     }
   },
   {
     "iteration": 3,
-    "passed": 11,
-    "total": 20,
-    "pass_rate": 0.55,
-    "overall_score": 0.737,
-    "avg_grounding": 0.8,
-    "avg_factual_correctness": 0.591,
-    "avg_refusal_accuracy": 0.7,
-    "avg_contract_compliance": 1.0,
+    "passed": 17,
+    "total": 21,
+    "pass_rate": 0.81,
+    "overall_score": 0.768,
+    "avg_grounding": 0.752,
+    "avg_factual_correctness": 0.693,
+    "avg_refusal_accuracy": 0.762,
+    "avg_contract_compliance": 0.988,
     "by_type_pass_rate": {
-      "answerable": 0.455,
+      "answerable": 0.7,
       "out_of_scope": 1.0,
-      "multi_doc": 0.4
+      "ambiguous": 1.0,
+      "multi_doc": 0.8
     }
   }
 ]

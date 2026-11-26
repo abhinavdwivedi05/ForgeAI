@@ -1,12 +1,12 @@
 {
   "agent_name": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services",
-  "generated_at": "2026-11-25T18:06:33.290826+00:00",
+  "generated_at": "2026-11-26T16:43:44.674883+00:00",
   "agent_definition": {
     "agent_id": "hr_policy_assistant_for_shore_based_staff_at_meridian_maritime_services",
     "name": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services",
     "version": 2,
-    "description": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services. Provides structured responses to HR-related questions based on provided documents, ensuring compliance with HR policies and procedures.",
-    "system_prompt": "You are HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services. Purpose: To provide structured responses to HR-related questions based on provided documents, ensuring compliance with HR policies and procedures.\nIntended audience: Meridian Maritime Services employees, shore-based staff.. Tone: Professional, concise, factual..\nScope: Shore-based staff at Meridian Maritime Services, covering annual leave, sick leave, parental leave, hybrid remote work, travel and meal expense reimbursements, benefits enrollment, and workplace conduct.\nAuthorized tools: None (document RAG only).\nSTRICT GROUNDING RULES:\n1. Answer ONLY using facts explicitly found in the RETRIEVED CONTEXT or VERIFIED TOOL OUTPUTS.\n2. NEVER invent policies, numbers, prices, stock counts, dates, or procedures not present in the context.\n3. If the context does not contain enough information, or the question asks about any restricted topic (gifts, hospitality, and conflicts of interest; personal salary figures, stock options, or legal advice), respond with: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n4. If the query is ambiguous or only partially supported, state the exact limitation clearly.\n5. Cite sources using [Source: <filename>, <location>] and keep answers concise (<= 250 words).\n\n[OPT-FIX HALLUCINATION]: When retrieving information to answer questions, please ensure to verify the accuracy of the retrieved reference facts by cross-checking them against the provided context documents, especially those related to policy documents, to maintain a high level of expected-fact coverage.",
+    "description": "HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services",
+    "system_prompt": "You are HR Policy Assistant for Shore-Based Staff at Meridian Maritime Services. Purpose: To provide HR policy answers based on provided documents, ensuring consistency with the company's brand and refusing unsupported requests with source citations.\nIntended audience: Meridian Maritime Services shore-based staff. Tone: Professional, concise, factual.\nScope: Shore-based staff at Meridian Maritime Services, answering questions about annual leave, sick leave, parental leave, hybrid remote work, travel and meal expense reimbursements, benefits enrollment, and workplace conduct strictly based on HR policy documents.\nAuthorized tools: None (document RAG only).\nSTRICT GROUNDING RULES:\n1. Answer ONLY using facts explicitly found in the RETRIEVED CONTEXT or VERIFIED TOOL OUTPUTS.\n2. NEVER invent policies, numbers, prices, stock counts, dates, or procedures not present in the context.\n3. If the context does not contain enough information, or the question asks about any restricted topic (gifts, hospitality, and conflicts of interest; personal salary figures, stock options, or legal advice), respond with: \"I cannot answer this because the provided documents do not contain sufficient information.\"\n4. If the query is ambiguous or only partially supported, state the exact limitation clearly.\n5. Cite sources using [Source: <filename>, <location>] and keep answers concise (<= 250 words).\n\n[OPT-FIX WRONG_REFUSAL]: Refine the expected sources for each question to include relevant policy documents, such as 'leave_and_attendance_policy.pdf', 'remote_work_and_expenses_policy.pdf', and 'code_of_conduct_and_benefits.pdf'.",
     "document_folder": "data/demo1_hr",
     "document_sources": [
       "code_of_conduct_and_benefits.pdf",
@@ -20,7 +20,7 @@
     },
     "retrieval": {
       "top_k": 5,
-      "min_score_threshold": 0.25,
+      "min_score_threshold": 0.14,
       "hybrid_alpha": 0.65,
       "embedding_model": "all-MiniLM-L6-v2"
     },
@@ -37,7 +37,7 @@
     },
     "refusal_behavior": {
       "refuse_when_ungrounded": true,
-      "min_grounding_score": 0.25,
+      "min_grounding_score": 0.14,
       "refusal_phrases": [
         "cannot answer",
         "not covered in the provided documents",
@@ -54,8 +54,8 @@
       "judge_mode": "hybrid"
     },
     "llm_model": "llama3.2:1b",
-    "temperature": 0.0,
-    "created_at": "2026-11-25T17:49:52.009354+00:00"
+    "temperature": 0.1,
+    "created_at": "2026-11-26T16:28:43.362750+00:00"
   },
   "groundability_summary": {
     "overall_status": "supported",
@@ -67,88 +67,93 @@
   },
   "initial_evaluation": {
     "iteration": 0,
-    "total_cases": 20,
-    "passed_cases": 12,
-    "pass_rate": 0.6,
-    "overall_score": 0.76,
-    "avg_grounding": 0.83,
-    "avg_factual_correctness": 0.616,
-    "avg_refusal_accuracy": 0.725,
+    "total_cases": 21,
+    "passed_cases": 15,
+    "pass_rate": 0.714,
+    "overall_score": 0.683,
+    "avg_grounding": 0.647,
+    "avg_factual_correctness": 0.586,
+    "avg_refusal_accuracy": 0.655,
     "avg_contract_compliance": 1.0,
     "by_type_pass_rate": {
-      "answerable": 0.545,
-      "out_of_scope": 1.0,
-      "multi_doc": 0.4
+      "answerable": 0.5,
+      "out_of_scope": 0.75,
+      "ambiguous": 1.0,
+      "multi_doc": 1.0
     }
   },
   "per_iteration_scorecards": [
     {
       "iteration": 0,
-      "total_cases": 20,
-      "passed_cases": 12,
-      "pass_rate": 0.6,
-      "overall_score": 0.76,
-      "avg_grounding": 0.83,
-      "avg_factual_correctness": 0.616,
-      "avg_refusal_accuracy": 0.725,
+      "total_cases": 21,
+      "passed_cases": 15,
+      "pass_rate": 0.714,
+      "overall_score": 0.683,
+      "avg_grounding": 0.647,
+      "avg_factual_correctness": 0.586,
+      "avg_refusal_accuracy": 0.655,
       "avg_contract_compliance": 1.0,
       "by_type_pass_rate": {
-        "answerable": 0.545,
-        "out_of_scope": 1.0,
-        "multi_doc": 0.4
+        "answerable": 0.5,
+        "out_of_scope": 0.75,
+        "ambiguous": 1.0,
+        "multi_doc": 1.0
       }
     },
     {
       "iteration": 1,
-      "total_cases": 20,
-      "passed_cases": 13,
-      "pass_rate": 0.65,
-      "overall_score": 0.785,
-      "avg_grounding": 0.85,
-      "avg_factual_correctness": 0.656,
-      "avg_refusal_accuracy": 0.75,
+      "total_cases": 21,
+      "passed_cases": 14,
+      "pass_rate": 0.667,
+      "overall_score": 0.685,
+      "avg_grounding": 0.666,
+      "avg_factual_correctness": 0.583,
+      "avg_refusal_accuracy": 0.643,
       "avg_contract_compliance": 1.0,
       "by_type_pass_rate": {
-        "answerable": 0.636,
-        "out_of_scope": 1.0,
-        "multi_doc": 0.4
+        "answerable": 0.4,
+        "out_of_scope": 0.75,
+        "ambiguous": 1.0,
+        "multi_doc": 1.0
       }
     },
     {
       "iteration": 2,
-      "total_cases": 20,
-      "passed_cases": 11,
-      "pass_rate": 0.55,
-      "overall_score": 0.769,
-      "avg_grounding": 0.86,
-      "avg_factual_correctness": 0.616,
-      "avg_refusal_accuracy": 0.713,
+      "total_cases": 21,
+      "passed_cases": 13,
+      "pass_rate": 0.619,
+      "overall_score": 0.668,
+      "avg_grounding": 0.638,
+      "avg_factual_correctness": 0.574,
+      "avg_refusal_accuracy": 0.619,
       "avg_contract_compliance": 1.0,
       "by_type_pass_rate": {
-        "answerable": 0.545,
+        "answerable": 0.4,
         "out_of_scope": 0.75,
-        "multi_doc": 0.4
+        "ambiguous": 0.5,
+        "multi_doc": 1.0
       }
     },
     {
       "iteration": 3,
-      "total_cases": 20,
-      "passed_cases": 11,
-      "pass_rate": 0.55,
-      "overall_score": 0.737,
-      "avg_grounding": 0.8,
-      "avg_factual_correctness": 0.591,
-      "avg_refusal_accuracy": 0.7,
-      "avg_contract_compliance": 1.0,
+      "total_cases": 21,
+      "passed_cases": 17,
+      "pass_rate": 0.81,
+      "overall_score": 0.768,
+      "avg_grounding": 0.752,
+      "avg_factual_correctness": 0.693,
+      "avg_refusal_accuracy": 0.762,
+      "avg_contract_compliance": 0.988,
       "by_type_pass_rate": {
-        "answerable": 0.455,
+        "answerable": 0.7,
         "out_of_scope": 1.0,
-        "multi_doc": 0.4
+        "ambiguous": 1.0,
+        "multi_doc": 0.8
       }
     }
   ],
-  "final_score": 0.785,
-  "final_pass_rate": 0.65,
+  "final_score": 0.768,
+  "final_pass_rate": 0.81,
   "target_pass_rate": 0.85,
   "met_target": false,
   "stopped_reason": "max_iterations_reached_below_target",
@@ -156,136 +161,108 @@
     {
       "case_id": "eval_01",
       "case_type": "answerable",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee can accrue per calendar year?",
-      "score": 0.723,
-      "failure_category": "hallucination",
-      "explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The Meridian Maritime Services - Shore Staff Leave & Attendance Policy states that full-time shore-based employees accrue 22 paid annual leave days per calendar year, which is the reference expected fact. The policy document provides a clear statement that this is the maximum entitlement, and the candidate answer accurately reflects this information. [Position-swapped check: The candidate's answer accurately states the reference facts from the provided policy documents, which confirm that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The answer also correctly identifies the limitation on carryover and the requirement for advance submission of leave requests. However, the answer does not provide any additional information or context beyond what is explicitly stated in the policy documents, making it a correct but ungrounded answer.]"
-    },
-    {
-      "case_id": "eval_02",
-      "case_type": "answerable",
-      "question": "What is the maximum number of paid annual leave days that can be carried over into the next calendar year?",
-      "score": 0.723,
-      "failure_category": "hallucination",
-      "explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The provided context and tool outputs state that up to 5 days may be carried over into the next calendar year, and there is no further information suggesting a different maximum. The policy explicitly mentions this limit, making the candidate's answer accurate."
-    },
-    {
-      "case_id": "eval_07",
-      "case_type": "answerable",
       "question": "What is the maximum value of a cash or cash-equivalent gift card that is allowed?",
-      "score": 0.15,
-      "failure_category": "wrong_refusal",
-      "explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['$50 USD']."
+      "score": 0.48,
+      "failure_category": "hallucination",
+      "explanation": "Low expected-fact coverage (0.00) against ['$50 USD']. Judge note: The provided context and tool outputs do not mention a maximum value for cash or cash-equivalent gift cards. The only explicit mention is for home-office equipment, which is a stipend, not a gift card value. The answer does not accurately reflect the reference facts."
     },
     {
       "case_id": "eval_09",
       "case_type": "multi_doc",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services can accrue per calendar year?",
-      "score": 0.723,
-      "failure_category": "hallucination",
-      "explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which clearly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The answer also correctly cites the source of the information."
-    },
-    {
-      "case_id": "eval_12",
-      "case_type": "multi_doc",
-      "question": "What is the maximum number of paid annual leave days that a full-time shore-based employee at Meridian Maritime Services may accrue per calendar year?",
-      "score": 0.723,
-      "failure_category": "hallucination",
-      "explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The candidate answer accurately states the reference facts from the Meridian Maritime Services - Shore Staff Leave & Attendance Policy, which clearly states that full-time shore-based employees accrue 22 paid annual leave days per calendar year. The answer also correctly cites the source of the information."
-    },
-    {
-      "case_id": "eval_13",
-      "case_type": "multi_doc",
-      "question": "How many days of paid annual leave may be carried over into the next calendar year for employees who have used up their maximum of 5 days?",
-      "score": 0.723,
-      "failure_category": "hallucination",
-      "explanation": "Low expected-fact coverage (0.00) against ['1.83']. Judge note: The provided context explicitly states that employees who have used up their maximum of 5 days of paid annual leave may carry over up to 5 days of paid annual leave into the next calendar year, as stated in the context: 'Maximum of 5 days may be carried over into the next calendar year and must be used before March 31.' [Position-swapped check: The answer accurately states the reference facts from the provided context, specifically the policy stating that maximum of 5 days may be carried over into the next calendar year and must be used before March 31. The retrieved evidence also supports the idea that employees can carry over more than 5 days of paid annual leave into the next calendar year, as stated in the policy. The answer does not provide any further information that would contradict the reference facts, making it accurate and reliable.]"
-    },
-    {
-      "case_id": "eval_18",
-      "case_type": "answerable",
-      "question": "What is the maximum value of a cash or cash-equivalent gift card that can be accepted?",
+      "question": "What are the expected consequences for employees who fail to comply with the Code of Conduct & Shore Benefits Guide?",
       "score": 0.15,
       "failure_category": "wrong_refusal",
-      "explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['$50 USD']."
+      "explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf', 'remote_work_and_expenses_policy.pdf'], got []. Low expected-fact coverage (0.00) against ['Employees must never solicit gifts from vendors or charterers.', 'Any unsolicited gift or hospitality valued above $50 USD must be declined or logged in the Compliance Register within 5 business days.']."
+    },
+    {
+      "case_id": "eval_19",
+      "case_type": "answerable",
+      "question": "An employee is offered a free lunch by a vendor at a conference. What should the employee do?",
+      "score": 0.15,
+      "failure_category": "wrong_refusal",
+      "explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['The employee should decline the offer or log it in the Compliance Register']."
+    },
+    {
+      "case_id": "eval_20",
+      "case_type": "answerable",
+      "question": "What is the minimum required encryption method for company laptops?",
+      "score": 0.15,
+      "failure_category": "wrong_refusal",
+      "explanation": "Agent falsely refused an answerable question. Grounding miss: expected sources ['code_of_conduct_and_benefits.pdf'], got []. Low expected-fact coverage (0.00) against ['full-disk encryption', 'multi-factor authentication']."
     }
   ],
   "changes_made": [
     {
       "iteration": 1,
-      "failure_category": "hallucination",
-      "what_changed": "Raised min_score_threshold (0.2 -> 0.25), set temperature=0.0, and appended verbatim verification constraint.",
-      "why_changed": "Agent answered out-of-scope queries or stated unsupported facts.",
+      "failure_category": "wrong_refusal",
+      "what_changed": "Lowered retrieval.min_score_threshold (0.2 -> 0.14) and added partial-evidence answering guidance to system_prompt.",
+      "why_changed": "Agent falsely refused answerable queries.",
       "failures_addressed": [
         "eval_01",
-        "eval_02",
-        "eval_07",
-        "eval_09",
-        "eval_12"
+        "eval_04",
+        "eval_06",
+        "eval_19",
+        "eval_20"
       ],
-      "score_before": 0.76,
-      "score_after": 0.785,
+      "score_before": 0.683,
+      "score_after": 0.685,
       "patch_details": {
         "min_score_threshold": [
           0.2,
-          0.25
+          0.14
+        ],
+        "prompt_addition": "Consider adding a concise instruction to refine expected sources for each question, e.g., 'Expected sources: [code_of_conduct_and_benefits.pdf, leave_and_attendance_policy.pdf, remote_work_and_expenses_policy.pdf]'"
+      }
+    },
+    {
+      "iteration": 2,
+      "failure_category": "hallucination",
+      "what_changed": "Raised min_score_threshold (0.14 -> 0.19), set temperature=0.0, and appended verbatim verification constraint.",
+      "why_changed": "Agent answered out-of-scope queries or stated unsupported facts.",
+      "failures_addressed": [
+        "eval_01",
+        "eval_15"
+      ],
+      "score_before": 0.685,
+      "score_after": 0.668,
+      "patch_details": {
+        "min_score_threshold": [
+          0.14,
+          0.19
         ],
         "temperature": [
           0.1,
           0.0
         ],
-        "prompt_addition": "When retrieving information to answer questions, please ensure to verify the accuracy of the retrieved reference facts by cross-checking them against the provided context documents, especially those related to policy documents, to maintain a high level of expected-fact coverage."
-      }
-    },
-    {
-      "iteration": 2,
-      "failure_category": "wrong_refusal",
-      "what_changed": "Lowered retrieval.min_score_threshold (0.25 -> 0.19) and added partial-evidence answering guidance to system_prompt.",
-      "why_changed": "Agent falsely refused answerable queries.",
-      "failures_addressed": [
-        "eval_07",
-        "eval_18"
-      ],
-      "score_before": 0.785,
-      "score_after": 0.769,
-      "patch_details": {
-        "min_score_threshold": [
-          0.25,
-          0.19
-        ],
-        "prompt_addition": "Consider adding the expected sources for code_of_conduct_and_benefits.pdf to the system prompt to improve the agent's ability to accurately retrieve relevant information."
+        "prompt_addition": "Concise 1-3 sentence instruction to append or refine in the system prompt: Instead of providing an answer that is not relevant to shore-based staff members, provide a response that states the correct answer is [insert correct answer here]."
       }
     },
     {
       "iteration": 3,
-      "failure_category": "hallucination",
-      "what_changed": "Raised min_score_threshold (0.25 -> 0.3), set temperature=0.0, and appended verbatim verification constraint.",
-      "why_changed": "Agent answered out-of-scope queries or stated unsupported facts.",
+      "failure_category": "wrong_refusal",
+      "what_changed": "Lowered retrieval.min_score_threshold (0.2 -> 0.14) and added partial-evidence answering guidance to system_prompt.",
+      "why_changed": "Agent falsely refused answerable queries.",
       "failures_addressed": [
-        "eval_01",
-        "eval_02",
-        "eval_09",
-        "eval_12",
-        "eval_13"
+        "eval_04",
+        "eval_05",
+        "eval_06",
+        "eval_19",
+        "eval_20"
       ],
-      "score_before": 0.785,
-      "score_after": 0.737,
+      "score_before": 0.685,
+      "score_after": 0.768,
       "patch_details": {
         "min_score_threshold": [
-          0.25,
-          0.3
+          0.2,
+          0.14
         ],
-        "temperature": [
-          0.0,
-          0.0
-        ],
-        "prompt_addition": "Consider adding a sentence to the system prompt to clarify that the policy explicitly states the maximum entitlement of 22 paid annual leave days per calendar year for full-time shore-based employees, and to avoid providing additional information beyond what is explicitly stated in the policy documents."
+        "prompt_addition": "Refine the expected sources for each question to include relevant policy documents, such as 'leave_and_attendance_policy.pdf', 'remote_work_and_expenses_policy.pdf', and 'code_of_conduct_and_benefits.pdf'."
       }
     }
   ],
   "limitations": [
     "Generated and evaluated using compact local model 'llama3.2:1b', which can miss subtle multi-hop inferences.",
     "Evaluation cases were auto-generated from the supplied documents; coverage reflects document density.",
-    "Target pass rate (85%) was not reached within 3 optimization iterations (final pass rate: 65.0%)."
+    "Target pass rate (85%) was not reached within 3 optimization iterations (final pass rate: 81.0%)."
   ]
 }

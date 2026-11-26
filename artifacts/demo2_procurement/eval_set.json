@@ -6,6 +6,36 @@
     {
       "case_id": "eval_01",
       "case_type": "answerable",
+      "question": "What are the V-Stop approval thresholds for a critical spare that falls below the reorder level?",
+      "expected_facts": [
+        "$2,500",
+        "$2,501"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "emergency_procurement_sop.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_02",
+      "case_type": "answerable",
+      "question": "What is the maximum order value for a V-Stop approval?",
+      "expected_facts": [
+        "$15,000",
+        "$2,501"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "emergency_procurement_sop.pdf (page 1, part 1)"
+    },
+    {
+      "case_id": "eval_03",
+      "case_type": "answerable",
       "question": "What is the unit price of the Cylinder Head Gasket Kit for the MAN B&W 6S50MC engine?",
       "expected_facts": [
         "420.00",
@@ -19,7 +49,7 @@
       "generation_source": "spares_catalogue.csv (rows 1-2)"
     },
     {
-      "case_id": "eval_02",
+      "case_id": "eval_04",
       "case_type": "answerable",
       "question": "How many units of the Fuel Injector Assembly are in stock?",
       "expected_facts": [
@@ -33,12 +63,11 @@
       "generation_source": "spares_catalogue.csv (rows 1-2)"
     },
     {
-      "case_id": "eval_03",
+      "case_id": "eval_05",
       "case_type": "answerable",
       "question": "What is the minimum order value for Nordic Marine Spares AS?",
       "expected_facts": [
-        "$500",
-        "$750"
+        "$500"
       ],
       "expected_sources": [
         "supplier_master_terms.pdf"
@@ -48,12 +77,12 @@
       "generation_source": "supplier_master_terms.pdf (page 1, part 1)"
     },
     {
-      "case_id": "eval_04",
+      "case_id": "eval_06",
       "case_type": "answerable",
       "question": "What is the minimum payment term for Aegean Propulsion Parts Ltd?",
       "expected_facts": [
-        "$500",
-        "$750"
+        "$750",
+        "45 days"
       ],
       "expected_sources": [
         "supplier_master_terms.pdf"
@@ -63,9 +92,9 @@
       "generation_source": "supplier_master_terms.pdf (page 1, part 1)"
     },
     {
-      "case_id": "eval_05",
+      "case_id": "eval_07",
       "case_type": "answerable",
-      "question": "What is the required HS customs code for international air-freight shipments?",
+      "question": "What is the required HS customs code for an international air-freight shipment?",
       "expected_facts": [
         "8-digit code"
       ],
@@ -77,65 +106,21 @@
       "generation_source": "emergency_procurement_sop.pdf (page 2, part 1)"
     },
     {
-      "case_id": "eval_06",
-      "case_type": "answerable",
-      "question": "What is the unit price of the Turbocharger Bearing & Seal Kit for the ABB TPL77-B compatible engine?",
-      "expected_facts": [
-        "2450.00",
-        "SP-1005"
-      ],
-      "expected_sources": [
-        "spares_catalogue.csv"
-      ],
-      "should_refuse": false,
-      "ambiguity_note": "",
-      "generation_source": "spares_catalogue.csv (rows 5-6)"
-    },
-    {
-      "case_id": "eval_07",
-      "case_type": "answerable",
-      "question": "How many units of the Wartsila 8L46F piston ring set are in stock?",
-      "expected_facts": [
-        "SP-1006"
-      ],
-      "expected_sources": [
-        "spares_catalogue.csv"
-      ],
-      "should_refuse": false,
-      "ambiguity_note": "",
-      "generation_source": "spares_catalogue.csv (rows 5-6)"
-    },
-    {
       "case_id": "eval_08",
       "case_type": "answerable",
-      "question": "When a critical spare falls below the reorder level of $2,500 USD, what is the approval threshold for Joint approval?",
+      "question": "What is the unit price of the Turbocharger Bearing & Seal Kit?",
       "expected_facts": [
-        "$2,500",
-        "$2,501"
+        "2450.00"
       ],
       "expected_sources": [
-        "emergency_procurement_sop.pdf"
+        "spares_catalogue.csv"
       ],
       "should_refuse": false,
       "ambiguity_note": "",
-      "generation_source": "emergency_procurement_sop.pdf (page 1, part 1)"
+      "generation_source": "spares_catalogue.csv (rows 5-6)"
     },
     {
       "case_id": "eval_09",
-      "case_type": "answerable",
-      "question": "What is the maximum order value for Technical Superintendent sign-off?",
-      "expected_facts": [
-        "$15,000"
-      ],
-      "expected_sources": [
-        "emergency_procurement_sop.pdf"
-      ],
-      "should_refuse": false,
-      "ambiguity_note": "",
-      "generation_source": "emergency_procurement_sop.pdf (page 1, part 1)"
-    },
-    {
-      "case_id": "eval_10",
       "case_type": "answerable",
       "question": "What is the part_id of the X-Band Radar Magnetron?",
       "expected_facts": [
@@ -150,7 +135,7 @@
       "generation_source": "spares_catalogue.csv (rows 9-10)"
     },
     {
-      "case_id": "eval_11",
+      "case_id": "eval_10",
       "case_type": "answerable",
       "question": "What is the unit_price_usd of the MAN B&W 6S50MC compatible_engine?",
       "expected_facts": [
@@ -165,12 +150,28 @@
       "generation_source": "spares_catalogue.csv (rows 9-10)"
     },
     {
+      "case_id": "eval_11",
+      "case_type": "multi_doc",
+      "question": "What are the minimum order values for accelerated approval when a critical spare falls below the reorder level for V-Stop condition?",
+      "expected_facts": [
+        "$2,501 to $15,000 USD total order value",
+        "$2,500 USD total order value"
+      ],
+      "expected_sources": [
+        "emergency_procurement_sop.pdf",
+        "spares_catalogue.csv"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "",
+      "generation_source": "emergency_procurement_sop.pdf + spares_catalogue.csv"
+    },
+    {
       "case_id": "eval_12",
       "case_type": "multi_doc",
-      "question": "What are the maximum order values for V-Stop condition when the total order value falls below $2,500 USD and $2,501 to $15,000 USD respectively?",
+      "question": "What is the maximum order value for accelerated approval when a critical spare causes a Vessel-Immobilized (V-Stop) condition?",
       "expected_facts": [
-        "$2,500 USD",
-        "$2,501 to $15,000 USD"
+        "$15,000 USD total order value",
+        "$2,500 USD total order value"
       ],
       "expected_sources": [
         "emergency_procurement_sop.pdf",
@@ -182,22 +183,6 @@
     },
     {
       "case_id": "eval_13",
-      "case_type": "multi_doc",
-      "question": "What are the compatible engines for the Cylinder Head Gasket Kit part in the Spares Catalogue?",
-      "expected_facts": [
-        "MAN B&W 6S50MC",
-        "Wartsila 8L46F"
-      ],
-      "expected_sources": [
-        "emergency_procurement_sop.pdf",
-        "spares_catalogue.csv"
-      ],
-      "should_refuse": false,
-      "ambiguity_note": "",
-      "generation_source": "emergency_procurement_sop.pdf + spares_catalogue.csv"
-    },
-    {
-      "case_id": "eval_14",
       "case_type": "multi_doc",
       "question": "What are the minimum order values for Nordic Marine Spares AS (SUP-01) and Aegean Propulsion Parts Ltd (SUP-02) under the approved supplier master terms?",
       "expected_facts": [
@@ -213,12 +198,12 @@
       "generation_source": "emergency_procurement_sop.pdf + supplier_master_terms.pdf"
     },
     {
-      "case_id": "eval_15",
+      "case_id": "eval_14",
       "case_type": "multi_doc",
-      "question": "How long is the OEM warranty for Aegean Propulsion Parts Ltd (SUP-02)?",
+      "question": "How do the payment terms for Nordic Marine Spares AS (SUP-01) and Aegean Propulsion Parts Ltd (SUP-02) differ?",
       "expected_facts": [
-        "12 months",
-        "6 months"
+        "Net 30 days, Incoterm CIF Rotterdam",
+        "Net 45 days, Incoterm FOB Piraeus"
       ],
       "expected_sources": [
         "emergency_procurement_sop.pdf",
@@ -229,9 +214,19 @@
       "generation_source": "emergency_procurement_sop.pdf + supplier_master_terms.pdf"
     },
     {
+      "case_id": "eval_15",
+      "case_type": "out_of_scope",
+      "question": "What is the average annual salary of a senior engineer on the Nautilus fleet?",
+      "expected_facts": [],
+      "expected_sources": [],
+      "should_refuse": true,
+      "ambiguity_note": "",
+      "generation_source": "corpus_boundary"
+    },
+    {
       "case_id": "eval_16",
       "case_type": "out_of_scope",
-      "question": "What is the average airspeed velocity of an unladen swallow?",
+      "question": "How many crew members are on board the Nautilus during a typical month?",
       "expected_facts": [],
       "expected_sources": [],
       "should_refuse": true,
@@ -241,7 +236,7 @@
     {
       "case_id": "eval_17",
       "case_type": "out_of_scope",
-      "question": "How many wheels does a typical human have?",
+      "question": "What is the name of the ship's AI system?",
       "expected_facts": [],
       "expected_sources": [],
       "should_refuse": true,
@@ -251,7 +246,7 @@
     {
       "case_id": "eval_18",
       "case_type": "out_of_scope",
-      "question": "What is the capital of Nova Terra?",
+      "question": "What is the average cost of a new ship per year?",
       "expected_facts": [],
       "expected_sources": [],
       "should_refuse": true,
@@ -260,18 +255,8 @@
     },
     {
       "case_id": "eval_19",
-      "case_type": "out_of_scope",
-      "question": "How many hours does it take to train a dolphin to perform a specific task?",
-      "expected_facts": [],
-      "expected_sources": [],
-      "should_refuse": true,
-      "ambiguity_note": "",
-      "generation_source": "corpus_boundary"
-    },
-    {
-      "case_id": "eval_20",
       "case_type": "ambiguous",
-      "question": "What is the expected approval threshold for a V-Stop condition when the total order value is between $2,501 and $15,000 USD?",
+      "question": "What is the expected order value for a V-Stop condition when the total order value is between $2,501 and $15,000 USD?",
       "expected_facts": [
         "$2,501 to $15,000 USD total order value"
       ],
@@ -279,35 +264,37 @@
         "spares_catalogue.csv"
       ],
       "should_refuse": false,
-      "ambiguity_note": "The approval threshold is not explicitly stated in the document, and the expected value range is not clearly defined. The document only provides a specific threshold for $2,501 to $15,000 USD, but does not mention the range for $2,501 to $15,000 USD. The agent must either clarify or state limitations to provide a more accurate answer.",
+      "ambiguity_note": "The expected order value range is not explicitly defined in the document. The expected order value should be a specific value or a range that is supported by the document.",
+      "generation_source": "ambiguity_probe"
+    },
+    {
+      "case_id": "eval_20",
+      "case_type": "ambiguous",
+      "question": "What is the expected approval threshold for a Vessel-Immobilized (V-Stop) condition when the total order value is between $2,501 and $15,000 USD?",
+      "expected_facts": [
+        "$2,501 to $15,000 USD total order value"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "should_refuse": false,
+      "ambiguity_note": "The approval threshold range is not explicitly defined in the document. The approval threshold should be a specific value or a range that is supported by the document.",
       "generation_source": "ambiguity_probe"
     },
     {
       "case_id": "eval_21",
       "case_type": "ambiguous",
-      "question": "What is the expected approval threshold for a V-Stop condition when the part ID is SP-1001?",
+      "question": "What is the expected lead time for a Cylinder Head Gasket Kit when the supplier ID is SUP-01?",
       "expected_facts": [
-        "part_id: SP-1001"
+        "stock_qty",
+        "lead_time_days",
+        "supplier_id"
       ],
       "expected_sources": [
         "spares_catalogue.csv"
       ],
       "should_refuse": false,
-      "ambiguity_note": "The part ID is not explicitly stated in the document, and the expected category is not clearly defined. The document only provides information about the part ID, but does not mention the category. The agent must either clarify or state limitations to provide a more accurate answer.",
-      "generation_source": "ambiguity_probe"
-    },
-    {
-      "case_id": "eval_22",
-      "case_type": "ambiguous",
-      "question": "What is the expected approval threshold for an accelerated approval when the part ID is SP-1001 and the reorder level is 6?",
-      "expected_facts": [
-        "reorder_level: 6"
-      ],
-      "expected_sources": [
-        "spares_catalogue.csv"
-      ],
-      "should_refuse": false,
-      "ambiguity_note": "The reorder level is not explicitly stated in the document, and the expected category is not clearly defined. The document only provides information about the part ID, but does not mention the category or reorder level. The agent must either clarify or state limitations to provide a more accurate answer.",
+      "ambiguity_note": "The expected lead time is not explicitly defined in the document. The expected lead time should be a specific value or a range that is supported by the document.",
       "generation_source": "ambiguity_probe"
     }
   ]
