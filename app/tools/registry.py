@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import ast
 import csv
+import logging
 import operator
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -86,6 +90,22 @@ def run_current_date(tz: str = "UTC") -> ToolResult:
     return ToolResult("current_date", True, formatted, raw=now.date().isoformat())
 
 
+_CSV_QUERY_STOPWORDS = {
+    "what", "when", "where", "which", "who", "whom", "whose", "how", "why",
+    "is", "are", "was", "were", "be", "been", "being", "do", "does", "did",
+    "can", "could", "may", "might", "will", "would", "shall", "should",
+    "have", "has", "had", "the", "a", "an", "of", "for", "in", "on", "at",
+    "to", "from", "by", "with", "and", "or", "not", "this", "that", "these",
+    "those", "there", "their", "many", "much", "unit", "price", "cost",
+    "stock", "qty", "quantity", "reorder", "level", "lead", "time", "days",
+    "supplier", "warehouse", "location", "category", "system", "compatible",
+    "engine", "part", "parts", "item", "items", "usd", "calculate", "total",
+    "quote", "find", "lookup", "show", "tell", "give", "me", "please",
+}
+
+_ID_TOKEN_RE = re.compile(r"\b[a-zA-Z]{1,6}[-_]\d{2,}[a-zA-Z0-9-]*\b")
+
+
 def run_csv_lookup(
     query: str,
     document_folder: str,
@@ -100,35 +120,96 @@ def run_csv_lookup(
     if not csv_files:
         return ToolResult("csv_lookup", False, "No CSV files found in document folder.")
 
-    terms = [t.lower() for t in query.replace(",", " ").split() if len(t) >= 2]
-    matches: List[Dict[str, Any]] = []
+    cleaned_query = re.sub(r"[^\w\s.-]", " ", query)
+    raw_tokens = [t.lower() for t in cleaned_query.split() if len(t) >= 2]
+    id_tokens = list(dict.fromkeys(m.lower() for m in _ID_TOKEN_RE.findall(cleaned_query)))
+    content_terms = [
+        t for t in raw_tokens
+        if t not in _CSV_QUERY_STOPWORDS and t not in id_tokens
+    ]
 
+    logger.debug(
+        "csv_lookup args: query=%r folder=%r id_tokens=%s content_terms=%s",
+        query,
+        document_folder,
+        id_tokens,
+        content_terms,
+    )
+
+    matches: List[Dict[str, Any]] = []
     for csv_path in csv_files:
         with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
             for idx, row in enumerate(reader, start=1):
-                row_str = " ".join(f"{k} {v}" for k, v in row.items() if v).lower()
-                score = sum(1 for t in terms if t in row_str)
-                if score > 0 or not terms:
-                    matches.append(
-                        {
-                            "file": csv_path.name,
-                            "row": idx,
-                            "score": score,
-                            "data": dict(row),
-                        }
+                # Match strictly against cell values (not column headers)
+                cell_values = [str(v or "").strip() for v in row.values()]
+                values_lower = " ".join(cell_values).lower()
+                value_tokens = set(re.findall(r"[a-z0-9][a-z0-9_.-]*", values_lower))
+
+                if id_tokens:
+                    # Require every queried identifier (e.g. SP-1001, SP-9999) to match a real cell token
+                    id_hits = sum(
+                        1
+                        for code in id_tokens
+                        if code in value_tokens
+                        or any(str(v).strip().lower() == code for v in cell_values)
                     )
+                    if id_hits < len(id_tokens):
+                        continue
+                    term_hits = sum(
+                        1
+                        for t in content_terms
+                        if t in value_tokens or (len(t) >= 4 and t in values_lower)
+                    )
+                    score = 100 * id_hits + term_hits
+                else:
+                    if not content_terms:
+                        continue
+                    term_hits = sum(
+                        1
+                        for t in content_terms
+                        if t in value_tokens or (len(t) >= 4 and t in values_lower)
+                    )
+                    if term_hits == 0:
+                        continue
+                    score = term_hits
+
+                matches.append(
+                    {
+                        "file": csv_path.name,
+                        "row": idx,
+                        "score": score,
+                        "exact_id_match": bool(id_tokens),
+                        "data": dict(row),
+                    }
+                )
 
     matches.sort(key=lambda m: m["score"], reverse=True)
     top = matches[:max_rows]
+    logger.debug(
+        "csv_lookup matched %d row(s); returning top %d: %s",
+        len(matches),
+        len(top),
+        [(m["file"], m["row"], m["data"].get("part_id")) for m in top],
+    )
+
     if not top:
+        if id_tokens:
+            return ToolResult(
+                "csv_lookup",
+                True,
+                f"No matching CSV rows found for identifier(s): {', '.join(t.upper() for t in id_tokens)}.",
+                raw=[],
+            )
         return ToolResult("csv_lookup", True, "No matching CSV rows found.", raw=[])
 
     lines = []
     for m in top:
         cols = " | ".join(f"{k}: {v}" for k, v in m["data"].items())
         lines.append(f"[{m['file']} row {m['row']}] {cols}")
-    return ToolResult("csv_lookup", True, "\n".join(lines), raw=top)
+    output = "\n".join(lines)
+    logger.debug("csv_lookup tool output:\n%s", output)
+    return ToolResult("csv_lookup", True, output, raw=top)
 
 
 def run_public_http_api(
